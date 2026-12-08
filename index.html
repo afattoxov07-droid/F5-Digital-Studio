@@ -568,7 +568,9 @@
 
   <script>
     function googleTranslateElementInit() {
-      new google.translate.TranslateElement({ pageLanguage: 'uz', autoDisplay: false }, 'google_translate_element');
+      try {
+        new google.translate.TranslateElement({ pageLanguage: 'uz', autoDisplay: false }, 'google_translate_element');
+      } catch {}
     }
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -576,7 +578,7 @@
   <script>
     const SUPABASE_URL = "https://tvhbvjnnwrmtpjheigih.supabase.co";
     const SUPABASE_KEY = "sb_publishable_yiLVwibM-cGWoCIgAdBEgw_8QxwXNpx";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     const CLIENT_PROFILE_KEY = "f5_client_profile_v1";
     const BASE_TITLE = document.title;
@@ -600,9 +602,9 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
-    // Jonli bildirishnoma (Toast + Ovoz + Tab sarlavhasi)
     function pushLiveNotification(title, detail) {
       const stack = document.getElementById("liveToastStack");
+      if (!stack) return;
       const toast = document.createElement("div");
       toast.className = "pointer-events-auto studio-card accent-stripe rounded-2xl p-4 border border-sky-400/35 text-xs space-y-1 shadow-2xl";
       toast.innerHTML = `
@@ -632,16 +634,22 @@
       } catch {}
     }
 
-    // Floating Contact Button
-    document.getElementById("floatingToggleBtn").onclick = () => {
-      document.getElementById("floatingMenu").classList.toggle("hidden");
-    };
+    document.getElementById("floatingToggleBtn")?.addEventListener("click", () => {
+      document.getElementById("floatingMenu")?.classList.toggle("hidden");
+    });
 
     function getClientProfile() {
-      try { return JSON.parse(localStorage.getItem(CLIENT_PROFILE_KEY) || "null"); } catch { return null; }
+      try {
+        return JSON.parse(localStorage.getItem(CLIENT_PROFILE_KEY) || "null");
+      } catch {
+        return null;
+      }
     }
+
     function setClientProfile(p) {
-      localStorage.setItem(CLIENT_PROFILE_KEY, JSON.stringify(p));
+      try {
+        localStorage.setItem(CLIENT_PROFILE_KEY, JSON.stringify(p));
+      } catch {}
       syncClientUI();
     }
 
@@ -649,18 +657,21 @@
       const profile = getClientProfile();
       const dash = document.getElementById("clientDashboard");
       const label = document.getElementById("navUserLabel");
+      if (!dash || !label) return;
 
       if (profile && profile.email) {
         label.textContent = profile.name || profile.email.split("@")[0];
         dash.classList.remove("hidden");
-        document.getElementById("profileTitle").textContent = `Xush kelibsiz, ${profile.name || "Mijoz"}!`;
-        document.getElementById("profileEmail").textContent = profile.email;
-        if (!document.getElementById("clientGmail").value) {
-          document.getElementById("clientGmail").value = profile.email;
-        }
-        if (!document.getElementById("clientName").value && profile.name) {
-          document.getElementById("clientName").value = profile.name;
-        }
+        const titleEl = document.getElementById("profileTitle");
+        const emailEl = document.getElementById("profileEmail");
+        if (titleEl) titleEl.textContent = `Xush kelibsiz, ${profile.name || "Mijoz"}!`;
+        if (emailEl) emailEl.textContent = profile.email;
+
+        const gmailInp = document.getElementById("clientGmail");
+        const nameInp = document.getElementById("clientName");
+        if (gmailInp && !gmailInp.value) gmailInp.value = profile.email;
+        if (nameInp && !nameInp.value && profile.name) nameInp.value = profile.name;
+
         loadMyOrders(profile.email);
       } else {
         label.textContent = "Profil (Gmail)";
@@ -670,62 +681,86 @@
 
     async function loadMyOrders(email) {
       const box = document.getElementById("myOrdersList");
-      const { data } = await db.from("orders").select("*").eq("user_email", email.toLowerCase()).order("created_at", { ascending: false });
-      const list = data || [];
-      if (!list.length) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-400">Hozircha ushbu Gmail bilan berilgan zakaslar yo‘q. Quyidagi formadan buyurtma bering.</div>`;
+      if (!box) return;
+      if (!db) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-400">Baza ulanishi tekshirilmoqda.</div>`;
         return;
       }
-      box.innerHTML = list.map(o => `
-        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 tabular-nums notranslate">${esc(o.tracking_code || "F5")}</span>
-              <span class="text-[11px] font-bold text-emerald-400">${esc(o.status)}</span>
+      try {
+        const { data, error } = await db
+          .from("orders")
+          .select("*")
+          .eq("user_email", email.trim().toLowerCase())
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-amber-300">Buyurtmalar bazasi: ${esc(error.message)}</div>`;
+          return;
+        }
+
+        const list = data || [];
+        if (!list.length) {
+          box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-400">Hozircha ushbu Gmail bilan berilgan zakaslar yo‘q. Quyidagi formadan buyurtma bering.</div>`;
+          return;
+        }
+
+        box.innerHTML = list.map(o => `
+          <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 tabular-nums notranslate">${esc(o.tracking_code || "F5")}</span>
+                <span class="text-[11px] font-bold text-emerald-400">${esc(o.status || "Yangi")}</span>
+              </div>
+              <p class="text-sm font-bold text-white mt-1.5">${esc(o.service || "Buyurtma")}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">${o.created_at ? new Date(o.created_at).toLocaleString("uz-UZ") : ""}</p>
             </div>
-            <p class="text-sm font-bold text-white mt-1.5">${esc(o.service)}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">${new Date(o.created_at).toLocaleString("uz-UZ")}</p>
+            ${o.tracking_code ? `<button type="button" onclick="trackByCode('${esc(o.tracking_code)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-xs font-bold text-white transition shrink-0">Holati</button>` : ""}
           </div>
-          <button type="button" onclick="trackByCode('${esc(o.tracking_code)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-xs font-bold text-white transition shrink-0">
-            Holati
-          </button>
-        </div>
-      `).join("");
+        `).join("");
+      } catch {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-400">Buyurtmalarni yuklashda uzilish bo‘ldi.</div>`;
+      }
     }
 
     window.trackByCode = function(code) {
-      document.getElementById("trackCodeInput").value = code;
-      document.getElementById("track").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("trackForm").dispatchEvent(new Event("submit"));
+      const inp = document.getElementById("trackCodeInput");
+      const form = document.getElementById("trackForm");
+      if (inp) inp.value = code;
+      document.getElementById("track")?.scrollIntoView({ behavior: "smooth" });
+      form?.dispatchEvent(new Event("submit"));
     };
 
-    document.getElementById("openProfileBtn").onclick = () => {
+    document.getElementById("openProfileBtn")?.addEventListener("click", () => {
       if (getClientProfile()?.email) {
-        document.getElementById("clientDashboard").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("clientDashboard")?.scrollIntoView({ behavior: "smooth" });
         return;
       }
-      document.getElementById("profileModal").classList.remove("hidden");
-    };
-    document.getElementById("closeProfileModal").onclick = () => document.getElementById("profileModal").classList.add("hidden");
-
-    document.getElementById("quickGmailForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("quickName").value.trim();
-      const email = document.getElementById("quickGmail").value.trim().toLowerCase();
-      if (!email.endsWith("@gmail.com")) {
-        document.getElementById("gmailModalMsg").textContent = "Iltimos, @gmail.com manzil kiriting.";
-        return;
-      }
-      document.getElementById("gmailModalMsg").textContent = "";
-      setClientProfile({ name, email });
-      document.getElementById("profileModal").classList.add("hidden");
-      document.getElementById("clientDashboard").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("profileModal")?.classList.remove("hidden");
     });
 
-    document.getElementById("clientLogoutBtn").onclick = () => {
-      localStorage.removeItem(CLIENT_PROFILE_KEY);
+    document.getElementById("closeProfileModal")?.addEventListener("click", () => {
+      document.getElementById("profileModal")?.classList.add("hidden");
+    });
+
+    document.getElementById("quickGmailForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = (document.getElementById("quickName")?.value || "").trim();
+      const email = (document.getElementById("quickGmail")?.value || "").trim().toLowerCase();
+      const msgEl = document.getElementById("gmailModalMsg");
+      if (!email.endsWith("@gmail.com")) {
+        if (msgEl) msgEl.textContent = "Iltimos, @gmail.com manzil kiriting.";
+        return;
+      }
+      if (msgEl) msgEl.textContent = "";
+      setClientProfile({ name, email });
+      document.getElementById("profileModal")?.classList.add("hidden");
+      document.getElementById("clientDashboard")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("clientLogoutBtn")?.addEventListener("click", () => {
+      try { localStorage.removeItem(CLIENT_PROFILE_KEY); } catch {}
       syncClientUI();
-    };
+    });
 
     let calcSummary = "Landing Page ($70)";
     let calcNoteText = "Kalkulyator hisob-kitobi: Landing Page ($70, muddat: 3 kun)";
@@ -737,19 +772,23 @@
         names.push(cb.dataset.name);
       });
       if (!usd) { usd = 50; days = 2; names = ["Individual loyiha"]; }
-      document.getElementById("calcTotalUsd").textContent = `$${usd}`;
-      document.getElementById("calcTotalUzs").textContent = `≈ ${(usd * 12700).toLocaleString("ru-RU")} so‘m`;
-      document.getElementById("calcDays").textContent = `${days} kun`;
+      const usdEl = document.getElementById("calcTotalUsd");
+      const uzsEl = document.getElementById("calcTotalUzs");
+      const daysEl = document.getElementById("calcDays");
+      if (usdEl) usdEl.textContent = `$${usd}`;
+      if (uzsEl) uzsEl.textContent = `≈ ${(usd * 12700).toLocaleString("ru-RU")} so‘m`;
+      if (daysEl) daysEl.textContent = `${days} kun`;
       calcSummary = `${names.join(" + ")} ($${usd})`;
       calcNoteText = `Tanlangan tarkib: ${names.join(", ")}. Taxminiy narx: $${usd}, muddat: ${days} kun.`;
     }
     document.querySelectorAll(".calc-item").forEach(cb => cb.addEventListener("change", updateCalculator));
-    document.getElementById("applyCalcBtn").onclick = () => {
-      document.getElementById("clientService").value = calcSummary;
+    document.getElementById("applyCalcBtn")?.addEventListener("click", () => {
+      const srv = document.getElementById("clientService");
       const noteEl = document.getElementById("clientNote");
-      if (!noteEl.value.trim()) noteEl.value = calcNoteText;
-      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
-    };
+      if (srv) srv.value = calcSummary;
+      if (noteEl && !noteEl.value.trim()) noteEl.value = calcNoteText;
+      document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
+    });
 
     function buildTasksForOrder(orderId, clientName, service, teamMap) {
       const getAssignee = roleTitle => {
@@ -773,6 +812,7 @@
     }
 
     async function sendTelegramAlert(text) {
+      if (!db) return;
       try {
         const { data } = await db.from("studio_settings").select("*").eq("id", "main").single();
         if (!data || !data.tg_bot_token || !data.tg_chat_id) return;
@@ -784,12 +824,13 @@
       } catch {}
     }
 
-    document.getElementById("orderForm").addEventListener("submit", async e => {
+    document.getElementById("orderForm")?.addEventListener("submit", async e => {
       e.preventDefault();
       const btn = document.getElementById("orderSubmitBtn");
       const msg = document.getElementById("orderMsg");
-      btn.disabled = true;
-      msg.innerHTML = `<span class="text-sky-400">Yuborilmoqda…</span>`;
+      if (!db) return;
+      if (btn) btn.disabled = true;
+      if (msg) msg.innerHTML = `<span class="text-sky-400">Yuborilmoqda…</span>`;
 
       const clientName = document.getElementById("clientName").value.trim();
       const contact = document.getElementById("clientContact").value.trim();
@@ -810,8 +851,8 @@
         .single();
 
       if (error) {
-        btn.disabled = false;
-        msg.innerHTML = `<span class="text-rose-400">Xatolik: ${esc(error.message)}</span>`;
+        if (btn) btn.disabled = false;
+        if (msg) msg.innerHTML = `<span class="text-rose-400">Xatolik: ${esc(error.message)}</span>`;
         return;
       }
 
@@ -836,17 +877,18 @@
         `\n📋 <b>Avtomatik taqsimlangan vazifalar:</b>\n${taskLines}`
       );
 
-      btn.disabled = false;
-      msg.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 mt-2 tabular-nums">
+      if (btn) btn.disabled = false;
+      if (msg) msg.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 mt-2 tabular-nums">
         Arizangiz qabul qilindi! Kuzatuv kodi: <strong class="text-white text-sm select-all notranslate">${trackingCode}</strong>
       </div>`;
       if (activeEmail) loadMyOrders(activeEmail);
     });
 
-    document.getElementById("trackForm").addEventListener("submit", async e => {
+    document.getElementById("trackForm")?.addEventListener("submit", async e => {
       e.preventDefault();
       const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
       const box = document.getElementById("trackResult");
+      if (!db || !box) return;
       box.innerHTML = `<p class="text-slate-400">Qidirilmoqda…</p>`;
 
       const { data: order, error } = await db.from("orders").select("*").eq("tracking_code", code).maybeSingle();
@@ -887,25 +929,173 @@
       `;
     });
 
-    // Portfolio + Modal
     let allProjects = [];
     window.openProjectModal = function(id) {
       const p = allProjects.find(item => String(item.id) === String(id));
       if (!p) return;
       const imgBox = document.getElementById("projectModalImgBox");
-      imgBox.innerHTML = p.image_url
-        ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover">`
-        : `<div class="w-full h-full bg-gradient-to-br from-slate-900 to-indigo-950/50 flex items-center justify-center text-sky-400/40 font-black text-4xl notranslate">F5</div>`;
+      if (imgBox) {
+        imgBox.innerHTML = p.image_url
+          ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover">`
+          : `<div class="w-full h-full bg-gradient-to-br from-slate-900 to-indigo-950/50 flex items-center justify-center text-sky-400/40 font-black text-4xl notranslate">F5</div>`;
+      }
       document.getElementById("projectModalTech").textContent = p.tech || "DIGITAL STUDIO";
       document.getElementById("projectModalTitle").textContent = p.title;
       document.getElementById("projectModalDesc").textContent = p.description || "Loyiha tafsilotlari kiritilmagan.";
       const linkEl = document.getElementById("projectModalLink");
-      if (p.url) {
-        linkEl.href = p.url;
-        linkEl.classList.remove("hidden");
-      } else {
-        linkEl.classList.add("hidden");
+      if (linkEl) {
+        if (p.url) {
+          linkEl.href = p.url;
+          linkEl.classList.remove("hidden");
+        } else {
+          linkEl.classList.add("hidden");
+        }
       }
-      document.getElementById("projectModal").classList.remove("hidden");
+      document.getElementById("projectModal")?.classList.remove("hidden");
     };
-    document.getElementById("closeProjectModal").onclick = () => document
+    document.getElementById("closeProjectModal")?.addEventListener("click", () => {
+      document.getElementById("projectModal")?.classList.add("hidden");
+    });
+
+    async function fetchProjects() {
+      if (!db) return;
+      try {
+        const { data } = await db.from("projects").select("*").eq("published", true).order("created_at", { ascending: false });
+        allProjects = data || [];
+        renderProjects();
+      } catch {}
+    }
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      if (!grid) return;
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const items = allProjects.filter(p => !q || `${p.title} ${p.description} ${p.tech}`.toLowerCase().includes(q));
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full studio-card rounded-2xl p-10 text-center text-xs sm:text-sm text-slate-400">Hozircha loyihalar topilmadi. Admin panel orqali yangi loyiha qo‘shishingiz mumkin.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => `
+        <article class="studio-card lift-card rounded-2xl overflow-hidden flex flex-col">
+          <button type="button" onclick="openProjectModal('${esc(p.id)}')" class="text-left block w-full h-44 overflow-hidden bg-slate-900">
+            ${p.image_url
+              ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover">`
+              : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/40 flex items-center justify-center text-sky-400/35 font-black text-3xl border-b border-slate-800/70 notranslate">F5</div>`
+            }
+          </button>
+          <div class="p-5 flex-1 flex flex-col">
+            ${p.tech ? `<span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">${esc(p.tech)}</span>` : ""}
+            <h3 class="text-base font-bold text-white mb-1.5">${esc(p.title)}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-1 line-clamp-3">${esc(p.description || "")}</p>
+            <div class="flex gap-2">
+              <button type="button" onclick="openProjectModal('${esc(p.id)}')" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-bold text-sky-300 transition">Batafsil</button>
+              ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-400 hover:text-slate-950 border border-sky-400/25 text-xs font-bold text-white transition">Saytni ko‘rish ↗</a>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("searchInput")?.addEventListener("input", renderProjects);
+
+    async function loadPricing() {
+      let plans = DEFAULT_PLANS;
+      if (db) {
+        try {
+          const { data } = await db.from("plans").select("*").order("sort_order", { ascending: true });
+          if (data && data.length) plans = data;
+        } catch {}
+      }
+      const grid = document.getElementById("pricingGrid");
+      if (!grid) return;
+      grid.innerHTML = plans.map(pl => `
+        <div class="studio-card lift-card rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/25" : ""}">
+          ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 text-slate-950 text-[10px] font-black uppercase px-3 py-1 rounded-full">Tavsiya etiladi</span>` : ""}
+          <h3 class="text-lg font-bold text-white">${esc(pl.name)}</h3>
+          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2 tabular-nums">${esc(pl.price)}</p>
+          <p class="text-xs text-slate-400 mb-5 leading-relaxed">${esc(pl.description || "")}</p>
+          <ul class="space-y-2.5 text-xs text-slate-300 mb-6 flex-1">
+            ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${esc(f)}</span></li>`).join("")}
+          </ul>
+          <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs transition ${pl.popular ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 text-slate-950 hover:opacity-95" : "bg-slate-900 hover:bg-slate-800 text-white border border-slate-700/80"}">Paketni tanlash</a>
+        </div>
+      `).join("");
+    }
+
+    async function loadReviews() {
+      const grid = document.getElementById("reviewsGrid");
+      if (!grid) return;
+      let data = null;
+      if (db) {
+        try {
+          const res = await db.from("reviews").select("*").eq("approved", true).order("created_at", { ascending: false });
+          data = res.data;
+        } catch {}
+      }
+      const list = data && data.length ? data : [
+        { client_name: "Sardorbek", project_name: "TezVodil", rating: 5, comment: "Sayt va kuryerlik tizimi juda tezkor va qulay ishlandi. Jamoaga rahmat!" },
+        { client_name: "Malika", project_name: "Online Do‘kon", rating: 5, comment: "Buyurtmalar Telegram botga va admin panelga bir zumda tushyapti." },
+        { client_name: "Jamshid", project_name: "Korporativ Sayt", rating: 5, comment: "Dizayn va tezlik a’lo darajada, belgilangan muddatda topshirishdi." }
+      ];
+      grid.innerHTML = list.map(r => `
+        <div class="studio-card p-6 rounded-2xl space-y-3">
+          <div class="text-amber-400 text-xs tracking-wider notranslate">${"★".repeat(r.rating || 5)}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">"${esc(r.comment)}"</p>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <strong class="text-white">${esc(r.client_name)}</strong>
+            <span class="text-slate-500">${esc(r.project_name || "Hamkor")}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("reviewForm")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!db) return;
+      const { error } = await db.from("reviews").insert({
+        client_name: document.getElementById("revName").value.trim(),
+        project_name: document.getElementById("revProject").value.trim(),
+        rating: Number(document.getElementById("revRating").value),
+        comment: document.getElementById("revComment").value.trim(),
+        approved: false
+      });
+      if (!error) {
+        e.target.reset();
+        document.getElementById("revMsg").textContent = "Rahmat! Sharhingiz admin tasdiqlaganidan so‘ng saytda ko‘rinadi.";
+      }
+    });
+
+    function initRealtimeClient() {
+      if (!db) return;
+      try {
+        db.channel("f5-client-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "projects" }, () => {
+            fetchProjects();
+            pushLiveNotification("Portfolio yangilandi", "Saytdagi loyihalar ro‘yxati yangilandi.");
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "reviews" }, () => {
+            loadReviews();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, payload => {
+            const prof = getClientProfile();
+            if (prof?.email) loadMyOrders(prof.email);
+            const code = payload.new?.tracking_code || document.getElementById("trackCodeInput")?.value.trim();
+            if (code && payload.new?.tracking_code && code.toUpperCase() === payload.new.tracking_code.toUpperCase()) {
+              document.getElementById("trackForm")?.dispatchEvent(new Event("submit"));
+              pushLiveNotification("Zakas holati o‘zgardi", `${payload.new.tracking_code}: ${payload.new.status}`);
+            }
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "tasks" }, () => {
+            const code = document.getElementById("trackCodeInput")?.value.trim();
+            if (code) document.getElementById("trackForm")?.dispatchEvent(new Event("submit"));
+          })
+          .subscribe();
+      } catch {}
+    }
+
+    syncClientUI();
+    fetchProjects();
+    loadPricing();
+    loadReviews();
+    initRealtimeClient();
+  </script>
+</body>
+</html>
