@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>F5 Digital Studio — Global Web, Bot & CRM Solutions</title>
+  <title>F5 Digital Studio — Global Web, Bot & CRM Engineering</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050914; color: #f1f5f9; top: 0 !important; }
-    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.16); }
+    .glass { background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.16); }
     .hero-glow { background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 62%); }
     .card-hover { transition: all 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 18px 40px -15px rgba(14, 165, 233, 0.22); }
@@ -25,27 +25,32 @@
 
   <!-- Navbar -->
   <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-2">
       <a href="#" class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2 shrink-0 notranslate">
         <span class="bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 px-2.5 py-0.5 rounded-lg font-black">F5</span>
         <span>DIGITAL STUDIO</span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300 font-medium">
-        <a href="#services" class="hover:text-sky-400 transition">Xizmatlar</a>
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-300">
         <a href="#projects" class="hover:text-sky-400 transition">Portfolio</a>
+        <a href="#calculator" class="hover:text-sky-400 transition">Kalkulyator</a>
         <a href="#pricing" class="hover:text-sky-400 transition">Tariflar</a>
-        <a href="#order" class="hover:text-sky-400 transition">Buyurtma</a>
+        <a href="#track" class="hover:text-sky-400 transition">Zakasni tekshirish</a>
+        <a href="#reviews" class="hover:text-sky-400 transition">Sharhlar</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5" title="Tilni tanlang / Select language">
+        <div class="flex items-center gap-1" title="Tilni tanlang">
           <span class="text-sm hidden sm:inline">🌐</span>
           <div id="google_translate_element"></div>
         </div>
 
-        <a href="#order" class="hidden sm:inline-block text-xs font-bold px-3.5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:opacity-90 transition">
-          Buyurtma
+        <button type="button" id="openProfileBtn" class="text-xs font-bold px-3 py-2 rounded-lg bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-sky-300 hover:text-white border border-sky-400/30 transition notranslate">
+          👤 <span id="navUserLabel">Profil (Gmail)</span>
+        </button>
+
+        <a href="staff.html" class="hidden sm:inline-block text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition notranslate">
+          Jamoa
         </a>
         <a href="admin.html" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition notranslate">
           Admin
@@ -54,95 +59,127 @@
     </div>
   </header>
 
+  <!-- Mijoz Shaxsiy Kabineti -->
+  <section id="clientDashboard" class="hidden max-w-6xl mx-auto px-5 pt-8">
+    <div class="glass rounded-3xl p-6 sm:p-8 border border-sky-500/30 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">Mijoz Profili</span>
+          <h2 id="profileTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2">Xush kelibsiz!</h2>
+          <p id="profileEmail" class="text-xs text-sky-400 font-medium notranslate"></p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="#order" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">+ Yangi zakas</a>
+          <button type="button" id="clientLogoutBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-white text-xs font-semibold transition">Chiqish</button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold text-white mb-3">Mening buyurtmalarim</h3>
+        <div id="myOrdersList" class="grid md:grid-cols-2 gap-4">
+          <p class="text-xs text-slate-400">Yuklanmoqda…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Hero -->
   <section class="hero-glow pt-20 pb-20 px-5 border-b border-slate-800/60">
     <div class="max-w-4xl mx-auto text-center">
       <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-sky-400 bg-sky-500/10 border border-sky-500/20 px-4 py-1.5 rounded-full mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        6 Kishilik Jamoa · Avtomatlashtirilgan Tizim
+        6 Kishilik Jamoa · Avtomatlashtirilgan Studiya
       </div>
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
         Biznesingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">tezkor va daromad keltiruvchi</span> raqamli yechimlar
       </h1>
       <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Zamonaviy veb-saytlar, murakkab CRM va admin panellar, Telegram Web App hamda avtomatlashtirilgan savdo tizimlarini jamoaviy va tezkor ishlab chiqamiz.
+        Gmail manzilingiz bilan profil oching, loyiha buyurtma bering va har bir bosqichni maxsus kod orqali jonli kuzatib boring.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="#order" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:opacity-95 transition">
-          Bepul konsultatsiya olish
+        <a href="#calculator" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:opacity-95 transition">
+          Narxni hisoblash
         </a>
-        <a href="#projects" class="px-7 py-3.5 rounded-xl glass text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
-          Loyihalarni ko‘rish
-        </a>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-14 pt-10 border-t border-slate-800/70">
-        <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white">6 kishi</p>
-          <p class="text-xs text-slate-400 mt-1">Mutaxassislar jamoasi</p>
-        </div>
-        <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">100+</p>
-          <p class="text-xs text-slate-400 mt-1">Qo‘llab-quvvatlanadigan tillar</p>
-        </div>
-        <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white">3–10 kun</p>
-          <p class="text-xs text-slate-400 mt-1">O‘rtacha ishga tushirish</p>
-        </div>
-        <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Avto-task</p>
-          <p class="text-xs text-slate-400 mt-1">Zakas tushishi bilan taqsimot</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section id="services" class="py-20 px-5 max-w-6xl mx-auto">
-    <div class="mb-12">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">XIZMATLARIMIZ</p>
-      <h2 class="text-3xl font-extrabold text-white">Nimalarni yaratamiz?</h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">01</div>
-        <h3 class="text-lg font-bold text-white mb-2">Veb-sayt va Landing Page</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Yuqori konversiyali landing sahifalar, korporativ saytlar, kataloglar va barcha qurilmalarga moslashgan PWA ilovalar.</p>
-      </div>
-      <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">02</div>
-        <h3 class="text-lg font-bold text-white mb-2">Admin Panel va CRM</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Savdo, ombor, mijozlar bazasi, kuryerlik va moliyaviy hisobotlarni real vaqtda bulut orqali boshqarish tizimlari.</p>
-      </div>
-      <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">03</div>
-        <h3 class="text-lg font-bold text-white mb-2">Telegram Bot va Mini App</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Onlayn do‘kon botlar, xalqaro va mahalliy to‘lov tizimlari integratsiyasi hamda biznes jarayonlarini avtomatlashtirish.</p>
+        <button type="button" onclick="document.getElementById('openProfileBtn').click()" class="px-7 py-3.5 rounded-xl glass text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
+          Gmail bilan profil ochish
+        </button>
       </div>
     </div>
   </section>
 
   <!-- Portfolio -->
-  <section id="projects" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
+  <section id="projects" class="py-20 px-5 max-w-6xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
       <div>
         <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">PORTFOLIO</p>
         <h2 class="text-3xl font-extrabold text-white">Bajarilgan loyihalar</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button data-cat="ALL" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Barchasi</button>
-        <button data-cat="Veb-sayt" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Veb-sayt</button>
-        <button data-cat="Admin / CRM" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Admin / CRM</button>
-        <button data-cat="Telegram Bot" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Telegram Bot</button>
-      </div>
+      <input id="searchInput" type="search" placeholder="Loyiha nomi yoki texnologiya..." class="w-full sm:max-w-xs px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
     </div>
-
-    <div class="mb-8">
-      <input id="searchInput" type="search" placeholder="Loyiha nomi yoki texnologiya bo‘yicha qidirish..." class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
-    </div>
-
     <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="col-span-full text-center py-12 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
+      <div class="col-span-full text-center py-10 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
+    </div>
+  </section>
+
+  <!-- Interactive Price Calculator -->
+  <section id="calculator" class="py-20 px-5 max-w-5xl mx-auto border-t border-slate-800/60">
+    <div class="glass rounded-3xl p-7 sm:p-10 border border-sky-500/20">
+      <div class="mb-8">
+        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">INTERAKTIV KALKULYATOR</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyihangiz narxi va muddatini hisoblang</h2>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-8 items-center">
+        <div class="md:col-span-3 space-y-3" id="calcOptions">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
+            <span class="flex items-center gap-3 text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Landing Page" data-price="70" data-days="3" checked>
+              Landing Page (Zamonaviy 1 sahifali sayt)
+            </span>
+            <span class="text-xs font-bold text-sky-400 notranslate">$70</span>
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
+            <span class="flex items-center gap-3 text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Admin Panel + Baza" data-price="80" data-days="3">
+              Admin Panel va Bulutli Ma’lumotlar Bazasi
+            </span>
+            <span class="text-xs font-bold text-sky-400 notranslate">+$80</span>
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
+            <span class="flex items-center gap-3 text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Telegram Bot" data-price="60" data-days="2">
+              Telegram Bot (Buyurtma va bildirishnoma)
+            </span>
+            <span class="text-xs font-bold text-sky-400 notranslate">+$60</span>
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
+            <span class="flex items-center gap-3 text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Online To'lov" data-price="50" data-days="2">
+              To‘lov tizimlari (Click / Payme / Stripe)
+            </span>
+            <span class="text-xs font-bold text-sky-400 notranslate">+$50</span>
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
+            <span class="flex items-center gap-3 text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="100+ Til Tarjimasi" data-price="30" data-days="1">
+              Ko‘p tilli global versiya (100+ til)
+            </span>
+            <span class="text-xs font-bold text-sky-400 notranslate">+$30</span>
+          </label>
+        </div>
+
+        <div class="md:col-span-2 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 text-center space-y-4">
+          <p class="text-xs uppercase tracking-widest text-slate-400 font-bold">Taxminiy hisob-kitob</p>
+          <div>
+            <p id="calcTotalUsd" class="text-4xl font-extrabold text-sky-400 notranslate">$70</p>
+            <p id="calcTotalUzs" class="text-xs text-slate-400 mt-1 notranslate">≈ 890 000 so‘m</p>
+          </div>
+          <p class="text-xs text-slate-300">Tayyor bo‘lish muddati: <strong id="calcDays" class="text-emerald-400">3 kun</strong></p>
+          <button type="button" id="applyCalcBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs hover:opacity-95 transition">
+            Shu tarkib bilan buyurtma berish ↓
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -150,83 +187,147 @@
   <section id="pricing" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">TARIFLAR</p>
-      <h2 class="text-3xl font-extrabold text-white mb-3">Shaffof narxlar va paketlar</h2>
-      <p class="text-sm text-slate-400">Biznesingiz hajmiga mos tayyor yechimni tanlang yoki individual hisob-kitob so‘rang.</p>
+      <h2 class="text-3xl font-extrabold text-white">Tayyor paketlar</h2>
     </div>
     <div id="pricingGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Order Form -->
-  <section id="order" class="py-20 px-5 max-w-5xl mx-auto border-t border-slate-800/60">
-    <div class="glass rounded-3xl p-7 sm:p-12 border border-sky-500/20 grid md:grid-cols-5 gap-8 items-center">
-      <div class="md:col-span-2 space-y-4">
-        <p class="text-xs font-bold tracking-widest uppercase text-sky-400">BUYURTMA BERISH</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyihangizni bugun boshlaymiz</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Ariza yuborishingiz bilan tizim vazifalarni jamoa a’zolariga avtomatik taqsimlaydi va siz bilan bog‘lanamiz.
-        </p>
-        <div class="pt-3 space-y-2.5 text-sm">
-          <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-sky-400 hover:underline font-semibold notranslate">
-            <span>Telegram:</span> <span>@abdulloh20070804</span>
-          </a>
-          <a href="tel:+998200005788" class="flex items-center gap-2.5 text-slate-300 hover:text-white font-semibold notranslate">
-            <span>Tel:</span> <span>+998 20 000 57 88</span>
-          </a>
-        </div>
-      </div>
+  <!-- Order Form & Order Tracking -->
+  <section id="order" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60 grid lg:grid-cols-5 gap-8">
+    <div class="lg:col-span-3 glass rounded-3xl p-7 sm:p-9 border border-sky-500/20">
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">BUYURTMA BERISH</p>
+      <h2 class="text-2xl font-extrabold text-white mb-2">Loyihangizni boshlaymiz</h2>
+      <p class="text-xs text-slate-400 mb-6">Zakas yuborilganda sizga kuzatuv kodi beriladi va jamoaga avtomatik vazifalar biriktiriladi.</p>
 
-      <form id="orderForm" class="md:col-span-3 space-y-4 bg-slate-950/70 p-6 rounded-2xl border border-slate-800">
+      <form id="orderForm" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Ismingiz *</label>
             <input id="clientName" required placeholder="Ismingiz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon / WhatsApp / Telegram *</label>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon / Telegram *</label>
             <input id="clientContact" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Xizmat yoki tarif turi</label>
-          <select id="clientService" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
-            <option value="Landing / Veb-sayt">Landing / Veb-sayt</option>
-            <option value="Online do'kon + Admin">Online do‘kon + Admin</option>
-            <option value="Telegram Bot / Mini App">Telegram Bot / Mini App</option>
-            <option value="Individual CRM / Tizim">Individual CRM / Tizim</option>
-          </select>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Gmail manzilingiz (profil uchun)</label>
+            <input id="clientGmail" type="email" placeholder="siz@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Xizmat yoki paket</label>
+            <input id="clientService" required value="Landing / Veb-sayt" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Loyiha haqida qisqacha</label>
-          <textarea id="clientNote" rows="3" placeholder="Qanday sayt yoki tizim kerakligini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Qo‘shimcha izoh</label>
+          <textarea id="clientNote" rows="2" placeholder="Loyiha talablarini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
         </div>
 
         <button type="submit" id="orderSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
           Ariza yuborish
         </button>
-        <p id="orderMsg" class="text-xs text-center text-emerald-400 min-h-[18px]"></p>
+        <div id="orderMsg" class="text-xs text-center min-h-[20px]"></div>
+      </form>
+    </div>
+
+    <!-- Order Tracking -->
+    <div id="track" class="lg:col-span-2 glass rounded-3xl p-7 sm:p-9 border border-indigo-500/20 flex flex-col justify-between">
+      <div>
+        <p class="text-xs font-bold tracking-widest uppercase text-indigo-400 mb-2">ORDER TRACKING</p>
+        <h2 class="text-2xl font-extrabold text-white mb-2">Zakas holatini tekshirish</h2>
+        <p class="text-xs text-slate-400 mb-5">Buyurtma kodini kiriting (masalan: <span class="text-sky-300 notranslate">F5-4821</span>).</p>
+
+        <form id="trackForm" class="flex gap-2 mb-5">
+          <input id="trackCodeInput" required placeholder="F5-XXXX" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white uppercase focus:outline-none focus:border-indigo-400 notranslate">
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition">
+            Tekshirish
+          </button>
+        </form>
+
+        <div id="trackResult" class="text-xs text-slate-300 space-y-2.5"></div>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-400 space-y-1">
+        <p>Tezkor aloqa: <a href="https://t.me/abdulloh20070804" target="_blank" class="text-sky-400 font-semibold notranslate">@abdulloh20070804</a></p>
+        <p>Telefon: <a href="tel:+998200005788" class="text-slate-200 font-semibold notranslate">+998 20 000 57 88</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Reviews -->
+  <section id="reviews" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
+    <div class="mb-10">
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">MIJOZLAR FIKRI</p>
+      <h2 class="text-3xl font-extrabold text-white">Hamkorlarimiz bahosi</h2>
+    </div>
+    <div id="reviewsGrid" class="grid md:grid-cols-3 gap-6 mb-10"></div>
+
+    <div class="glass rounded-2xl p-6 sm:p-8 max-w-2xl">
+      <h3 class="text-base font-bold text-white mb-4">Xizmatimiz haqida fikr qoldiring</h3>
+      <form id="reviewForm" class="space-y-3">
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input id="revName" required placeholder="Ismingiz *" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+          <input id="revProject" placeholder="Loyiha nomi (ixtiyoriy)" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
+          <select id="revRating" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-amber-400 font-bold">
+            <option value="5">★★★★★ (5.0)</option>
+            <option value="4">★★★★☆ (4.0)</option>
+            <option value="3">★★★☆☆ (3.0)</option>
+          </select>
+        </div>
+        <textarea id="revComment" required rows="2" placeholder="Fikr va mulohazalaringiz..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white font-bold text-xs transition">
+          Sharh yuborish
+        </button>
+        <p id="revMsg" class="text-xs text-emerald-400"></p>
       </form>
     </div>
   </section>
+
+  <!-- Gmail Profile Login Modal (Client ID'siz) -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass max-w-md w-full rounded-3xl p-6 sm:p-8 border border-sky-500/30 space-y-5 relative">
+      <button type="button" id="closeProfileModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">MIJOZ KABINETI</span>
+        <h3 class="text-xl font-extrabold text-white mt-1">Gmail bilan profilga kirish</h3>
+        <p class="text-xs text-slate-400 mt-1">Ismingiz va Gmail manzilingizni kiriting — buyurtmalaringiz va kuzatuv kodlaringiz shaxsiy kabinetingizda saqlanadi.</p>
+      </div>
+
+      <form id="quickGmailForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Ismingiz *</label>
+          <input id="quickName" required placeholder="Masalan: Abdulloh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Gmail manzilingiz *</label>
+          <input id="quickGmail" type="email" required placeholder="namuna@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs hover:opacity-95 transition">
+          Profilni ochish
+        </button>
+        <p id="gmailModalMsg" class="text-xs text-center text-rose-400"></p>
+      </form>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/70 py-8 px-5 text-xs text-slate-500">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <span class="notranslate">© 2026 F5 Digital Studio. All rights reserved.</span>
-      <div class="flex items-center gap-4">
-        <a href="https://t.me/abdulloh20070804" target="_blank" class="hover:text-sky-400 notranslate">Telegram</a>
-        <a href="admin.html" class="hover:text-sky-400 notranslate">Admin panel</a>
+      <div class="flex items-center gap-4 notranslate">
+        <a href="staff.html" class="hover:text-sky-400">Jamoa kabineti</a>
+        <a href="admin.html" class="hover:text-sky-400">Admin panel</a>
       </div>
     </div>
   </footer>
 
   <script>
     function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'uz',
-        autoDisplay: false
-      }, 'google_translate_element');
+      new google.translate.TranslateElement({ pageLanguage: 'uz', autoDisplay: false }, 'google_translate_element');
     }
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -236,6 +337,8 @@
     const SUPABASE_KEY = "sb_publishable_yiLVwibM-cGWoCIgAdBEgw_8QxwXNpx";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const CLIENT_PROFILE_KEY = "f5_client_profile_v1";
+
     const DEFAULT_PLANS = [
       { id: "p1", name: "Start", price: "$70 / 850 000 so‘m", description: "Tezkor landing page va tashrif qog‘ozi saytlar uchun", features: ["Zamonaviy 1 sahifali dizayn", "Mobil qurilmalarga moslashuv", "100+ tillarga tarjima tizimi", "3 kunda tayyor"], popular: false },
       { id: "p2", name: "Biznes", price: "$150 / 1 800 000 so‘m", description: "To‘liq boshqaruv panelli kompaniya yoki katalog sayti", features: ["Ko‘p sahifali sayt + Admin panel", "Global bulutli ma’lumotlar bazasi", "SEO va tezkor yuklanish", "7 kunda tayyor"], popular: true },
@@ -243,259 +346,360 @@
     ];
 
     const DEFAULT_ROLES = [
-      { id: "r1", role_title: "Rahbar — Project Manager", role_desc: "Jamoani boshqaradi, vazifalarni nazorat qiladi, mijozlar bilan gaplashadi.", member_name: "", member_contact: "", sort_order: 1 },
-      { id: "r2", role_title: "UI/UX Designer", role_desc: "Sayt va ilovalarning tashqi ko‘rinishi va interfeysini loyihalaydi.", member_name: "", member_contact: "", sort_order: 2 },
-      { id: "r3", role_title: "Frontend Developer", role_desc: "HTML, CSS, JavaScript bilan saytning ko‘rinadigan qismini yaratadi.", member_name: "", member_contact: "", sort_order: 3 },
-      { id: "r4", role_title: "Backend Developer", role_desc: "Supabase, ma’lumotlar bazasi, login va admin tizimini sozlaydi.", member_name: "", member_contact: "", sort_order: 4 },
-      { id: "r5", role_title: "Telegram Bot Developer", role_desc: "Telegram botlar va buyurtma qabul qilish tizimlarini yaratadi.", member_name: "", member_contact: "", sort_order: 5 },
-      { id: "r6", role_title: "QA & DevOps Engineer", role_desc: "Testlash, xavfsizlik, deploy va saytning uzluksiz ishlashini ta’minlaydi.", member_name: "", member_contact: "", sort_order: 6 }
+      { id: "r1", role_title: "Rahbar — Project Manager", member_name: "" },
+      { id: "r2", role_title: "UI/UX Designer", member_name: "" },
+      { id: "r3", role_title: "Frontend Developer", member_name: "" },
+      { id: "r4", role_title: "Backend Developer", member_name: "" },
+      { id: "r5", role_title: "Telegram Bot Developer", member_name: "" },
+      { id: "r6", role_title: "QA & DevOps Engineer", member_name: "" }
     ];
 
     const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
-    let allProjects = [];
-    let activeCat = "ALL";
-
-    function buildTasksForOrder(orderId, clientName, service, teamMap) {
-      const getAssignee = (roleTitle) => {
-        const m = teamMap[roleTitle];
-        return m && m.member_name && m.member_name.trim() ? m.member_name.trim() : "Tayinlanmagan";
-      };
-
-      const tasks = [
-        {
-          order_id: orderId,
-          role_title: "Rahbar — Project Manager",
-          assignee_name: getAssignee("Rahbar — Project Manager"),
-          task_title: `Mijoz (${clientName}) bilan bog‘lanish va "${service}" bo‘yicha texnik topshiriqni tasdiqlash`,
-          status: "Kutilmoqda"
-        },
-        {
-          order_id: orderId,
-          role_title: "UI/UX Designer",
-          assignee_name: getAssignee("UI/UX Designer"),
-          task_title: `"${service}" loyihasi uchun maket va interfeys dizaynini tayyorlash`,
-          status: "Kutilmoqda"
-        }
-      ];
-
-      const s = service.toLowerCase();
-      if (s.includes("bot") || s.includes("mini app")) {
-        tasks.push({
-          order_id: orderId,
-          role_title: "Telegram Bot Developer",
-          assignee_name: getAssignee("Telegram Bot Developer"),
-          task_title: `"${service}" uchun Telegram bot ssenariylari va buyurtma oqimini yaratish`,
-          status: "Kutilmoqda"
-        });
-        tasks.push({
-          order_id: orderId,
-          role_title: "Backend Developer",
-          assignee_name: getAssignee("Backend Developer"),
-          task_title: `Bot ma’lumotlar bazasi va buyurtmalar jadvalini sozlash`,
-          status: "Kutilmoqda"
-        });
-      } else if (s.includes("crm") || s.includes("do'kon") || s.includes("do‘kon")) {
-        tasks.push({
-          order_id: orderId,
-          role_title: "Frontend Developer",
-          assignee_name: getAssignee("Frontend Developer"),
-          task_title: `Foydalanuvchi interfeysi va katalog/panel sahifalarini tayyorlash`,
-          status: "Kutilmoqda"
-        });
-        tasks.push({
-          order_id: orderId,
-          role_title: "Backend Developer",
-          assignee_name: getAssignee("Backend Developer"),
-          task_title: `CRM/Admin bazasi, avtorizatsiya va jadvallarni sozlash`,
-          status: "Kutilmoqda"
-        });
-        tasks.push({
-          order_id: orderId,
-          role_title: "Telegram Bot Developer",
-          assignee_name: getAssignee("Telegram Bot Developer"),
-          task_title: `Yangi zakazlar haqida bildirishnoma/bot integratsiyasini ulash`,
-          status: "Kutilmoqda"
-        });
-      } else {
-        tasks.push({
-          order_id: orderId,
-          role_title: "Frontend Developer",
-          assignee_name: getAssignee("Frontend Developer"),
-          task_title: `"${service}" sayt sahifalarini HTML/CSS/JS bilan yaratish`,
-          status: "Kutilmoqda"
-        });
-        tasks.push({
-          order_id: orderId,
-          role_title: "Backend Developer",
-          assignee_name: getAssignee("Backend Developer"),
-          task_title: `Arizalar bazasi va ulanishlarni tekshirish`,
-          status: "Kutilmoqda"
-        });
-      }
-
-      tasks.push({
-        order_id: orderId,
-        role_title: "QA & DevOps Engineer",
-        assignee_name: getAssignee("QA & DevOps Engineer"),
-        task_title: `"${service}" ni testlash, xatolarni tekshirish va ishga tushirish`,
-        status: "Kutilmoqda"
-      });
-
-      return tasks;
+    function getClientProfile() {
+      try { return JSON.parse(localStorage.getItem(CLIENT_PROFILE_KEY) || "null"); } catch { return null; }
+    }
+    function setClientProfile(p) {
+      localStorage.setItem(CLIENT_PROFILE_KEY, JSON.stringify(p));
+      syncClientUI();
     }
 
-    async function loadPricing() {
-      let plans = DEFAULT_PLANS;
-      try {
-        const { data, error } = await db.from("plans").select("*").order("sort_order", { ascending: true });
-        if (!error && data && data.length) plans = data;
-      } catch {}
+    function syncClientUI() {
+      const profile = getClientProfile();
+      const dash = document.getElementById("clientDashboard");
+      const label = document.getElementById("navUserLabel");
 
-      document.getElementById("pricingGrid").innerHTML = plans.map(pl => `
-        <div class="glass card-hover rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/30" : ""}">
-          ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">Ommabop</span>` : ""}
-          <h3 class="text-lg font-bold text-white">${esc(pl.name)}</h3>
-          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2">${esc(pl.price)}</p>
-          <p class="text-xs text-slate-400 mb-6">${esc(pl.description || "")}</p>
-          <ul class="space-y-2.5 text-xs text-slate-300 mb-7 flex-1">
-            ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${esc(f)}</span></li>`).join("")}
-          </ul>
-          <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs transition ${pl.popular ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-white"}">
-            Tanlash
-          </a>
+      if (profile && profile.email) {
+        label.textContent = profile.name || profile.email.split("@")[0];
+        dash.classList.remove("hidden");
+        document.getElementById("profileTitle").textContent = `Xush kelibsiz, ${profile.name || "Mijoz"}!`;
+        document.getElementById("profileEmail").textContent = profile.email;
+        if (!document.getElementById("clientGmail").value) {
+          document.getElementById("clientGmail").value = profile.email;
+        }
+        if (!document.getElementById("clientName").value && profile.name) {
+          document.getElementById("clientName").value = profile.name;
+        }
+        loadMyOrders(profile.email);
+      } else {
+        label.textContent = "Profil (Gmail)";
+        dash.classList.add("hidden");
+      }
+    }
+
+    async function loadMyOrders(email) {
+      const box = document.getElementById("myOrdersList");
+      const { data } = await db.from("orders").select("*").eq("user_email", email.toLowerCase()).order("created_at", { ascending: false });
+      const list = data || [];
+      if (!list.length) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400">Hozircha ushbu Gmail bilan berilgan zakaslar yo‘q. Quyidagi formadan buyurtma bering.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 notranslate">${esc(o.tracking_code || "F5")}</span>
+              <span class="text-[11px] font-bold text-emerald-400">${esc(o.status)}</span>
+            </div>
+            <p class="text-sm font-bold text-white mt-1.5">${esc(o.service)}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${new Date(o.created_at).toLocaleString("uz-UZ")}</p>
+          </div>
+          <button type="button" onclick="trackByCode('${esc(o.tracking_code)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold text-white transition">
+            Holatni ko‘rish
+          </button>
         </div>
       `).join("");
     }
 
-    async function fetchProjects() {
-      const grid = document.getElementById("projectsGrid");
-      const { data, error } = await db
-        .from("projects")
-        .select("*")
-        .eq("published", true)
-        .order("created_at", { ascending: false });
+    window.trackByCode = function(code) {
+      document.getElementById("trackCodeInput").value = code;
+      document.getElementById("track").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("trackForm").dispatchEvent(new Event("submit"));
+    };
 
-      if (error) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-rose-400 text-sm">Yuklashda xatolik: ${esc(error.message)}</div>`;
+    document.getElementById("openProfileBtn").onclick = () => {
+      if (getClientProfile()?.email) {
+        document.getElementById("clientDashboard").scrollIntoView({ behavior: "smooth" });
         return;
       }
-      allProjects = data || [];
-      renderProjects();
-    }
+      document.getElementById("profileModal").classList.remove("hidden");
+    };
+    document.getElementById("closeProfileModal").onclick = () => document.getElementById("profileModal").classList.add("hidden");
 
-    function renderProjects() {
-      const grid = document.getElementById("projectsGrid");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const items = allProjects.filter(p => {
-        const cat = p.category || "Veb-sayt";
-        if (activeCat !== "ALL" && cat !== activeCat) return false;
-        if (q) {
-          const hay = `${p.title} ${p.description} ${p.tech} ${cat}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (!items.length) {
-        grid.innerHTML = `
-          <div class="col-span-full glass rounded-2xl p-10 text-center">
-            <p class="text-slate-300 font-semibold mb-1">Hozircha mos loyihalar topilmadi</p>
-            <p class="text-xs text-slate-400">Tez orada yangi loyihalar qo‘shiladi.</p>
-          </div>
-        `;
+    document.getElementById("quickGmailForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("quickName").value.trim();
+      const email = document.getElementById("quickGmail").value.trim().toLowerCase();
+      if (!email.endsWith("@gmail.com")) {
+        document.getElementById("gmailModalMsg").textContent = "Iltimos, @gmail.com manzil kiriting.";
         return;
       }
-
-      grid.innerHTML = items.map(p => `
-        <article class="glass card-hover rounded-2xl overflow-hidden flex flex-col group">
-          <div class="relative h-48 overflow-hidden bg-slate-900">
-            ${p.image_url
-              ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
-              : `<div class="w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-sky-400/40 font-black text-3xl notranslate">F5</div>`
-            }
-            ${p.category ? `<span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-950/80 text-sky-300 border border-slate-700/80 backdrop-blur">${esc(p.category)}</span>` : ""}
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="text-lg font-bold text-white mb-2">${esc(p.title)}</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">${esc(p.description || "Tavsif kiritilmagan.")}</p>
-            ${p.tech
-              ? `<div class="flex flex-wrap gap-1.5 mb-5">${p.tech.split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20 notranslate">${esc(t)}</span>`).join("")}</div>`
-              : ""
-            }
-            ${p.url
-              ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">Saytni ko‘rish ↗</a>`
-              : ""
-            }
-          </div>
-        </article>
-      `).join("");
-    }
-
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.onclick = () => {
-        activeCat = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.className = "cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white";
-        });
-        btn.className = "cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950";
-        renderProjects();
-      };
+      document.getElementById("gmailModalMsg").textContent = "";
+      setClientProfile({ name, email });
+      document.getElementById("profileModal").classList.add("hidden");
+      document.getElementById("clientDashboard").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderProjects);
+    document.getElementById("clientLogoutBtn").onclick = () => {
+      localStorage.removeItem(CLIENT_PROFILE_KEY);
+      syncClientUI();
+    };
 
+    // Calculator
+    let calcSummary = "Landing Page ($70)";
+    function updateCalculator() {
+      let usd = 0, days = 0, names = [];
+      document.querySelectorAll(".calc-item:checked").forEach(cb => {
+        usd += Number(cb.dataset.price || 0);
+        days += Number(cb.dataset.days || 0);
+        names.push(cb.dataset.name);
+      });
+      if (!usd) { usd = 50; days = 2; names = ["Individual loyiha"]; }
+      document.getElementById("calcTotalUsd").textContent = `$${usd}`;
+      document.getElementById("calcTotalUzs").textContent = `≈ ${(usd * 12700).toLocaleString("ru-RU")} so‘m`;
+      document.getElementById("calcDays").textContent = `${days} kun`;
+      calcSummary = `${names.join(" + ")} ($${usd})`;
+    }
+    document.querySelectorAll(".calc-item").forEach(cb => cb.addEventListener("change", updateCalculator));
+    document.getElementById("applyCalcBtn").onclick = () => {
+      document.getElementById("clientService").value = calcSummary;
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    };
+
+    // Auto Task Builder
+    function buildTasksForOrder(orderId, clientName, service, teamMap) {
+      const getAssignee = roleTitle => {
+        const m = teamMap[roleTitle];
+        return m && m.member_name && m.member_name.trim() ? m.member_name.trim() : "Tayinlanmagan";
+      };
+      const tasks = [
+        { order_id: orderId, role_title: "Rahbar — Project Manager", assignee_name: getAssignee("Rahbar — Project Manager"), task_title: `Mijoz (${clientName}) bilan bog‘lanish va "${service}" topshirig‘ini tasdiqlash`, status: "Kutilmoqda" },
+        { order_id: orderId, role_title: "UI/UX Designer", assignee_name: getAssignee("UI/UX Designer"), task_title: `"${service}" uchun zamonaviy interfeys va maket chizish`, status: "Kutilmoqda" }
+      ];
+      const s = service.toLowerCase();
+      if (s.includes("bot")) {
+        tasks.push({ order_id: orderId, role_title: "Telegram Bot Developer", assignee_name: getAssignee("Telegram Bot Developer"), task_title: `Telegram bot tugmalari va buyurtma oqimini yozish`, status: "Kutilmoqda" });
+      }
+      if (s.includes("sayt") || s.includes("landing") || s.includes("crm") || s.includes("admin") || s.includes("do‘kon") || s.includes("do'kon")) {
+        tasks.push({ order_id: orderId, role_title: "Frontend Developer", assignee_name: getAssignee("Frontend Developer"), task_title: `Sayt sahifalari va mobil moslashuvchan interfeysni yaratish`, status: "Kutilmoqda" });
+      }
+      tasks.push({ order_id: orderId, role_title: "Backend Developer", assignee_name: getAssignee("Backend Developer"), task_title: `Supabase baza, jadvallar va xavfsizlik qoidalarini sozlash`, status: "Kutilmoqda" });
+      tasks.push({ order_id: orderId, role_title: "QA & DevOps Engineer", assignee_name: getAssignee("QA & DevOps Engineer"), task_title: `Loyihani to‘liq testlash va serverga joylashtirish`, status: "Kutilmoqda" });
+      return tasks;
+    }
+
+    async function sendTelegramAlert(text) {
+      try {
+        const { data } = await db.from("studio_settings").select("*").eq("id", "main").single();
+        if (!data || !data.tg_bot_token || !data.tg_chat_id) return;
+        await fetch(`https://api.telegram.org/bot${data.tg_bot_token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: data.tg_chat_id, text, parse_mode: "HTML" })
+        });
+      } catch {}
+    }
+
+    // Order Submit
     document.getElementById("orderForm").addEventListener("submit", async e => {
       e.preventDefault();
       const btn = document.getElementById("orderSubmitBtn");
       const msg = document.getElementById("orderMsg");
       btn.disabled = true;
-      msg.textContent = "Yuborilmoqda va vazifalar taqsimlanmoqda…";
+      msg.innerHTML = `<span class="text-sky-400">Yuborilmoqda…</span>`;
 
       const clientName = document.getElementById("clientName").value.trim();
       const contact = document.getElementById("clientContact").value.trim();
-      const service = document.getElementById("clientService").value;
+      const gmailInput = document.getElementById("clientGmail").value.trim().toLowerCase();
+      const activeEmail = gmailInput || getClientProfile()?.email || "";
+      const service = document.getElementById("clientService").value.trim();
       const note = document.getElementById("clientNote").value.trim();
+      const trackingCode = "F5-" + Math.floor(1000 + Math.random() * 9000);
+
+      if (activeEmail && !getClientProfile()) {
+        setClientProfile({ name: clientName, email: activeEmail });
+      }
 
       const { data: createdOrder, error } = await db
         .from("orders")
-        .insert({ name: clientName, contact, service, note, status: "Yangi" })
+        .insert({ name: clientName, contact, user_email: activeEmail, service, note, status: "Yangi", tracking_code: trackingCode })
         .select()
         .single();
 
       if (error) {
         btn.disabled = false;
-        msg.className = "text-xs text-center text-rose-400 min-h-[18px]";
-        msg.textContent = "Xatolik yuz berdi: " + error.message;
+        msg.innerHTML = `<span class="text-rose-400">Xatolik: ${esc(error.message)}</span>`;
         return;
       }
 
-      // Jamoa a'zolarini olib, vazifalarni avtomatik yaratish
       const teamMap = {};
       DEFAULT_ROLES.forEach(r => { teamMap[r.role_title] = r; });
       try {
         const { data: members } = await db.from("team_members").select("*");
-        if (members && members.length) {
-          members.forEach(m => { teamMap[m.role_title] = m; });
-        }
+        if (members) members.forEach(m => { teamMap[m.role_title] = m; });
       } catch {}
 
       const tasksPayload = buildTasksForOrder(createdOrder.id, clientName, service, teamMap);
-      try {
-        await db.from("tasks").insert(tasksPayload);
-      } catch {}
+      try { await db.from("tasks").insert(tasksPayload); } catch {}
+
+      const taskLines = tasksPayload.map(t => `• <b>${t.role_title}</b> (${t.assignee_name})`).join("\n");
+      await sendTelegramAlert(
+        `🚀 <b>YANGI ZAKAS (${trackingCode})</b>\n\n` +
+        `👤 Mijoz: <b>${clientName}</b>\n` +
+        (activeEmail ? `📧 Gmail: ${activeEmail}\n` : "") +
+        `📞 Aloqa: ${contact}\n` +
+        `💼 Xizmat: ${service}\n` +
+        (note ? `📝 Izoh: ${note}\n` : "") +
+        `\n📋 <b>Avtomatik taqsimlangan vazifalar:</b>\n${taskLines}`
+      );
 
       btn.disabled = false;
-      e.target.reset();
-      msg.className = "text-xs text-center text-emerald-400 min-h-[18px]";
-      msg.textContent = "Arizangiz qabul qilindi va vazifalar jamoaga avtomatik taqsimlandi!";
+      msg.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 mt-2">
+        Arizangiz qabul qilindi! Kuzatuv kodingiz: <strong class="text-white text-sm select-all notranslate">${trackingCode}</strong>
+      </div>`;
+      if (activeEmail) loadMyOrders(activeEmail);
     });
 
-    loadPricing();
+    // Track Order
+    document.getElementById("trackForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+      const box = document.getElementById("trackResult");
+      box.innerHTML = `<p class="text-slate-400">Qidirilmoqda…</p>`;
+
+      const { data: order, error } = await db.from("orders").select("*").eq("tracking_code", code).maybeSingle();
+      if (error || !order) {
+        box.innerHTML = `<p class="text-rose-400">Bunday kodli buyurtma topilmadi.</p>`;
+        return;
+      }
+
+      const { data: tasks } = await db.from("tasks").select("*").eq("order_id", order.id);
+      const list = tasks || [];
+      const done = list.filter(t => t.status === "Bajarildi").length;
+      const pct = list.length ? Math.round((done / list.length) * 100) : 10;
+
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <strong class="text-white text-sm">${esc(order.service)}</strong>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300">${esc(order.status)}</span>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <span>Tayyor bo‘lish darajasi</span>
+              <span class="text-emerald-400 font-bold">${pct}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            ${list.map(t => `
+              <div class="flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-1.5">
+                <span class="text-slate-300">${esc(t.role_title)}</span>
+                <span class="${t.status === "Bajarildi" ? "text-emerald-400" : t.status === "Jarayonda" ? "text-amber-400" : "text-slate-500"} font-semibold">${esc(t.status)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    });
+
+    // Projects
+    let allProjects = [];
+    async function fetchProjects() {
+      const { data } = await db.from("projects").select("*").eq("published", true).order("created_at", { ascending: false });
+      allProjects = data || [];
+      renderProjects();
+    }
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const items = allProjects.filter(p => !q || `${p.title} ${p.description} ${p.tech}`.toLowerCase().includes(q));
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-8 text-center text-xs text-slate-400">Hozircha loyihalar topilmadi.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => `
+        <article class="glass card-hover rounded-2xl overflow-hidden flex flex-col">
+          ${p.image_url
+            ? `<div class="h-44 overflow-hidden bg-slate-900"><img src="${esc(p.image_url)}" class="w-full h-full object-cover"></div>`
+            : `<div class="h-44 bg-slate-900 flex items-center justify-center text-sky-400/40 font-black text-3xl notranslate">F5</div>`
+          }
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base font-bold text-white mb-1.5">${esc(p.title)}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-1">${esc(p.description || "")}</p>
+            ${p.url ? `<a href="${esc(p.url)}" target="_blank" class="text-center py-2 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold text-white transition">Saytni ko‘rish ↗</a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+    document.getElementById("searchInput").addEventListener("input", renderProjects);
+
+    // Pricing
+    async function loadPricing() {
+      let plans = DEFAULT_PLANS;
+      try {
+        const { data } = await db.from("plans").select("*").order("sort_order", { ascending: true });
+        if (data && data.length) plans = data;
+      } catch {}
+      document.getElementById("pricingGrid").innerHTML = plans.map(pl => `
+        <div class="glass card-hover rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/30" : ""}">
+          ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-black uppercase px-3 py-1 rounded-full">Ommabop</span>` : ""}
+          <h3 class="text-lg font-bold text-white">${esc(pl.name)}</h3>
+          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2">${esc(pl.price)}</p>
+          <p class="text-xs text-slate-400 mb-5">${esc(pl.description || "")}</p>
+          <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-1">
+            ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${esc(f)}</span></li>`).join("")}
+          </ul>
+          <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs ${pl.popular ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white" : "bg-slate-800 text-white"}">Tanlash</a>
+        </div>
+      `).join("");
+    }
+
+    // Reviews
+    async function loadReviews() {
+      const grid = document.getElementById("reviewsGrid");
+      const { data } = await db.from("reviews").select("*").eq("approved", true).order("created_at", { ascending: false });
+      const list = data && data.length ? data : [
+        { client_name: "Sardorbek", project_name: "TezVodil", rating: 5, comment: "Sayt va kuryerlik tizimi juda tezkor va qulay ishlandi. Jamoaga rahmat!" },
+        { client_name: "Malika", project_name: "Online Do‘kon", rating: 5, comment: "Buyurtmalar Telegram botga va admin panelga bir zumda tushyapti." },
+        { client_name: "Jamshid", project_name: "Korporativ Sayt", rating: 5, comment: "Dizayn va tezlik a’lo darajada, belgilangan muddatda topshirishdi." }
+      ];
+      grid.innerHTML = list.map(r => `
+        <div class="glass p-6 rounded-2xl space-y-3">
+          <div class="text-amber-400 text-xs tracking-wider notranslate">${"★".repeat(r.rating || 5)}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">"${esc(r.comment)}"</p>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <strong class="text-white">${esc(r.client_name)}</strong>
+            <span class="text-slate-500">${esc(r.project_name || "Mijoz")}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("reviewForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const { error } = await db.from("reviews").insert({
+        client_name: document.getElementById("revName").value.trim(),
+        project_name: document.getElementById("revProject").value.trim(),
+        rating: Number(document.getElementById("revRating").value),
+        comment: document.getElementById("revComment").value.trim(),
+        approved: false
+      });
+      if (!error) {
+        e.target.reset();
+        document.getElementById("revMsg").textContent = "Rahmat! Sharhingiz admin tasdiqlaganidan so‘ng saytda ko‘rinadi.";
+      }
+    });
+
+    syncClientUI();
     fetchProjects();
+    loadPricing();
+    loadReviews();
   </script>
 </body>
 </html>
