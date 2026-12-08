@@ -59,13 +59,13 @@
     <div class="max-w-4xl mx-auto text-center">
       <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-sky-400 bg-sky-500/10 border border-sky-500/20 px-4 py-1.5 rounded-full mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Global Digital Engineering · 24/7 Online
+        6 Kishilik Jamoa · Avtomatlashtirilgan Tizim
       </div>
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
         Biznesingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">tezkor va daromad keltiruvchi</span> raqamli yechimlar
       </h1>
       <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Zamonaviy veb-saytlar, murakkab CRM va admin panellar, Telegram Web App hamda avtomatlashtirilgan savdo tizimlarini dunyo standartlari asosida ishlab chiqamiz.
+        Zamonaviy veb-saytlar, murakkab CRM va admin panellar, Telegram Web App hamda avtomatlashtirilgan savdo tizimlarini jamoaviy va tezkor ishlab chiqamiz.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="#order" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:opacity-95 transition">
@@ -78,8 +78,8 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-14 pt-10 border-t border-slate-800/70">
         <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-white">25+</p>
-          <p class="text-xs text-slate-400 mt-1">Topshirilgan loyihalar</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-white">6 kishi</p>
+          <p class="text-xs text-slate-400 mt-1">Mutaxassislar jamoasi</p>
         </div>
         <div>
           <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">100+</p>
@@ -90,8 +90,8 @@
           <p class="text-xs text-slate-400 mt-1">O‘rtacha ishga tushirish</p>
         </div>
         <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24/7</p>
-          <p class="text-xs text-slate-400 mt-1">Global bulutli tizim</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Avto-task</p>
+          <p class="text-xs text-slate-400 mt-1">Zakas tushishi bilan taqsimot</p>
         </div>
       </div>
     </div>
@@ -163,7 +163,7 @@
         <p class="text-xs font-bold tracking-widest uppercase text-sky-400">BUYURTMA BERISH</p>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyihangizni bugun boshlaymiz</h2>
         <p class="text-sm text-slate-400 leading-relaxed">
-          Dunyoning qayerida bo‘lishingizdan qat’i nazar, ma’lumotlaringizni qoldiring — tez orada bog‘lanamiz.
+          Ariza yuborishingiz bilan tizim vazifalarni jamoa a’zolariga avtomatik taqsimlaydi va siz bilan bog‘lanamiz.
         </p>
         <div class="pt-3 space-y-2.5 text-sm">
           <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-sky-400 hover:underline font-semibold notranslate">
@@ -242,12 +242,110 @@
       { id: "p3", name: "Pro Tizim", price: "$300+ / 3 500 000 so‘m+", description: "Onlayn do‘kon, CRM yoki Telegram Web App ekotizimi", features: ["Maxsus CRM va rollar tizimi", "Telegram Bot + To‘lov integratsiya", "Real-vaqt analitika va hisobotlar", "1 oy bepul texnik yordam"], popular: false }
     ];
 
+    const DEFAULT_ROLES = [
+      { id: "r1", role_title: "Rahbar — Project Manager", role_desc: "Jamoani boshqaradi, vazifalarni nazorat qiladi, mijozlar bilan gaplashadi.", member_name: "", member_contact: "", sort_order: 1 },
+      { id: "r2", role_title: "UI/UX Designer", role_desc: "Sayt va ilovalarning tashqi ko‘rinishi va interfeysini loyihalaydi.", member_name: "", member_contact: "", sort_order: 2 },
+      { id: "r3", role_title: "Frontend Developer", role_desc: "HTML, CSS, JavaScript bilan saytning ko‘rinadigan qismini yaratadi.", member_name: "", member_contact: "", sort_order: 3 },
+      { id: "r4", role_title: "Backend Developer", role_desc: "Supabase, ma’lumotlar bazasi, login va admin tizimini sozlaydi.", member_name: "", member_contact: "", sort_order: 4 },
+      { id: "r5", role_title: "Telegram Bot Developer", role_desc: "Telegram botlar va buyurtma qabul qilish tizimlarini yaratadi.", member_name: "", member_contact: "", sort_order: 5 },
+      { id: "r6", role_title: "QA & DevOps Engineer", role_desc: "Testlash, xavfsizlik, deploy va saytning uzluksiz ishlashini ta’minlaydi.", member_name: "", member_contact: "", sort_order: 6 }
+    ];
+
     const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
     let allProjects = [];
     let activeCat = "ALL";
+
+    function buildTasksForOrder(orderId, clientName, service, teamMap) {
+      const getAssignee = (roleTitle) => {
+        const m = teamMap[roleTitle];
+        return m && m.member_name && m.member_name.trim() ? m.member_name.trim() : "Tayinlanmagan";
+      };
+
+      const tasks = [
+        {
+          order_id: orderId,
+          role_title: "Rahbar — Project Manager",
+          assignee_name: getAssignee("Rahbar — Project Manager"),
+          task_title: `Mijoz (${clientName}) bilan bog‘lanish va "${service}" bo‘yicha texnik topshiriqni tasdiqlash`,
+          status: "Kutilmoqda"
+        },
+        {
+          order_id: orderId,
+          role_title: "UI/UX Designer",
+          assignee_name: getAssignee("UI/UX Designer"),
+          task_title: `"${service}" loyihasi uchun maket va interfeys dizaynini tayyorlash`,
+          status: "Kutilmoqda"
+        }
+      ];
+
+      const s = service.toLowerCase();
+      if (s.includes("bot") || s.includes("mini app")) {
+        tasks.push({
+          order_id: orderId,
+          role_title: "Telegram Bot Developer",
+          assignee_name: getAssignee("Telegram Bot Developer"),
+          task_title: `"${service}" uchun Telegram bot ssenariylari va buyurtma oqimini yaratish`,
+          status: "Kutilmoqda"
+        });
+        tasks.push({
+          order_id: orderId,
+          role_title: "Backend Developer",
+          assignee_name: getAssignee("Backend Developer"),
+          task_title: `Bot ma’lumotlar bazasi va buyurtmalar jadvalini sozlash`,
+          status: "Kutilmoqda"
+        });
+      } else if (s.includes("crm") || s.includes("do'kon") || s.includes("do‘kon")) {
+        tasks.push({
+          order_id: orderId,
+          role_title: "Frontend Developer",
+          assignee_name: getAssignee("Frontend Developer"),
+          task_title: `Foydalanuvchi interfeysi va katalog/panel sahifalarini tayyorlash`,
+          status: "Kutilmoqda"
+        });
+        tasks.push({
+          order_id: orderId,
+          role_title: "Backend Developer",
+          assignee_name: getAssignee("Backend Developer"),
+          task_title: `CRM/Admin bazasi, avtorizatsiya va jadvallarni sozlash`,
+          status: "Kutilmoqda"
+        });
+        tasks.push({
+          order_id: orderId,
+          role_title: "Telegram Bot Developer",
+          assignee_name: getAssignee("Telegram Bot Developer"),
+          task_title: `Yangi zakazlar haqida bildirishnoma/bot integratsiyasini ulash`,
+          status: "Kutilmoqda"
+        });
+      } else {
+        tasks.push({
+          order_id: orderId,
+          role_title: "Frontend Developer",
+          assignee_name: getAssignee("Frontend Developer"),
+          task_title: `"${service}" sayt sahifalarini HTML/CSS/JS bilan yaratish`,
+          status: "Kutilmoqda"
+        });
+        tasks.push({
+          order_id: orderId,
+          role_title: "Backend Developer",
+          assignee_name: getAssignee("Backend Developer"),
+          task_title: `Arizalar bazasi va ulanishlarni tekshirish`,
+          status: "Kutilmoqda"
+        });
+      }
+
+      tasks.push({
+        order_id: orderId,
+        role_title: "QA & DevOps Engineer",
+        assignee_name: getAssignee("QA & DevOps Engineer"),
+        task_title: `"${service}" ni testlash, xatolarni tekshirish va ishga tushirish`,
+        status: "Kutilmoqda"
+      });
+
+      return tasks;
+    }
 
     async function loadPricing() {
       let plans = DEFAULT_PLANS;
@@ -355,25 +453,45 @@
       const btn = document.getElementById("orderSubmitBtn");
       const msg = document.getElementById("orderMsg");
       btn.disabled = true;
-      msg.textContent = "Yuborilmoqda…";
+      msg.textContent = "Yuborilmoqda va vazifalar taqsimlanmoqda…";
 
-      const { error } = await db.from("orders").insert({
-        name: document.getElementById("clientName").value.trim(),
-        contact: document.getElementById("clientContact").value.trim(),
-        service: document.getElementById("clientService").value,
-        note: document.getElementById("clientNote").value.trim(),
-        status: "Yangi"
-      });
+      const clientName = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientContact").value.trim();
+      const service = document.getElementById("clientService").value;
+      const note = document.getElementById("clientNote").value.trim();
 
-      btn.disabled = false;
+      const { data: createdOrder, error } = await db
+        .from("orders")
+        .insert({ name: clientName, contact, service, note, status: "Yangi" })
+        .select()
+        .single();
+
       if (error) {
+        btn.disabled = false;
         msg.className = "text-xs text-center text-rose-400 min-h-[18px]";
         msg.textContent = "Xatolik yuz berdi: " + error.message;
         return;
       }
+
+      // Jamoa a'zolarini olib, vazifalarni avtomatik yaratish
+      const teamMap = {};
+      DEFAULT_ROLES.forEach(r => { teamMap[r.role_title] = r; });
+      try {
+        const { data: members } = await db.from("team_members").select("*");
+        if (members && members.length) {
+          members.forEach(m => { teamMap[m.role_title] = m; });
+        }
+      } catch {}
+
+      const tasksPayload = buildTasksForOrder(createdOrder.id, clientName, service, teamMap);
+      try {
+        await db.from("tasks").insert(tasksPayload);
+      } catch {}
+
+      btn.disabled = false;
       e.target.reset();
       msg.className = "text-xs text-center text-emerald-400 min-h-[18px]";
-      msg.textContent = "Arizangiz muvaffaqiyatli yuborildi! Tez orada bog‘lanamiz.";
+      msg.textContent = "Arizangiz qabul qilindi va vazifalar jamoaga avtomatik taqsimlandi!";
     });
 
     loadPricing();
