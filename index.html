@@ -207,7 +207,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon / Telegram *</label>
-            <input id="clientContact" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <input id="clientContact" required placeholder="+998 20 000 57 88" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
           </div>
         </div>
 
@@ -234,7 +234,7 @@
       </form>
     </div>
 
-    <!-- Order Tracking -->
+    <!-- Order Tracking & Direct Contacts -->
     <div id="track" class="lg:col-span-2 glass rounded-3xl p-7 sm:p-9 border border-indigo-500/20 flex flex-col justify-between">
       <div>
         <p class="text-xs font-bold tracking-widest uppercase text-indigo-400 mb-2">ORDER TRACKING</p>
@@ -251,9 +251,11 @@
         <div id="trackResult" class="text-xs text-slate-300 space-y-2.5"></div>
       </div>
 
-      <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-400 space-y-1">
-        <p>Tezkor aloqa: <a href="https://t.me/abdulloh20070804" target="_blank" class="text-sky-400 font-semibold notranslate">@abdulloh20070804</a></p>
-        <p>Telefon: <a href="tel:+998200005788" class="text-slate-200 font-semibold notranslate">+998 20 000 57 88</a></p>
+      <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-300 space-y-2 notranslate">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">To‘g‘ridan-to‘g‘ri aloqa</p>
+        <p>Telegram: <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-bold">@abdulloh20070804</a></p>
+        <p>Tel 1: <a href="tel:+998200005788" class="text-white hover:text-sky-400 font-semibold">+998 20 000 57 88</a></p>
+        <p>Tel 2: <a href="tel:+998200252920" class="text-white hover:text-sky-400 font-semibold">+998 20 025 29 20</a></p>
       </div>
     </div>
   </section>
@@ -287,7 +289,7 @@
     </div>
   </section>
 
-  <!-- Gmail Profile Login Modal (Client ID'siz) -->
+  <!-- Gmail Profile Login Modal -->
   <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass max-w-md w-full rounded-3xl p-6 sm:p-8 border border-sky-500/30 space-y-5 relative">
       <button type="button" id="closeProfileModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
@@ -315,10 +317,13 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/70 py-8 px-5 text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="notranslate">© 2026 F5 Digital Studio. All rights reserved.</span>
-      <div class="flex items-center gap-4 notranslate">
+  <footer class="border-t border-slate-800/70 py-8 px-5 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 notranslate">
+      <span>© 2026 F5 Digital Studio · @abdulloh20070804</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-semibold">Telegram</a>
+        <a href="tel:+998200005788" class="hover:text-white">+998 20 000 57 88</a>
+        <a href="tel:+998200252920" class="hover:text-white">+998 20 025 29 20</a>
         <a href="staff.html" class="hover:text-sky-400">Jamoa kabineti</a>
         <a href="admin.html" class="hover:text-sky-400">Admin panel</a>
       </div>
@@ -448,7 +453,6 @@
       syncClientUI();
     };
 
-    // Calculator
     let calcSummary = "Landing Page ($70)";
     function updateCalculator() {
       let usd = 0, days = 0, names = [];
@@ -469,7 +473,6 @@
       document.getElementById("order").scrollIntoView({ behavior: "smooth" });
     };
 
-    // Auto Task Builder
     function buildTasksForOrder(orderId, clientName, service, teamMap) {
       const getAssignee = roleTitle => {
         const m = teamMap[roleTitle];
@@ -503,7 +506,6 @@
       } catch {}
     }
 
-    // Order Submit
     document.getElementById("orderForm").addEventListener("submit", async e => {
       e.preventDefault();
       const btn = document.getElementById("orderSubmitBtn");
@@ -563,7 +565,6 @@
       if (activeEmail) loadMyOrders(activeEmail);
     });
 
-    // Track Order
     document.getElementById("trackForm").addEventListener("submit", async e => {
       e.preventDefault();
       const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
@@ -608,7 +609,6 @@
       `;
     });
 
-    // Projects
     let allProjects = [];
     async function fetchProjects() {
       const { data } = await db.from("projects").select("*").eq("published", true).order("created_at", { ascending: false });
@@ -639,7 +639,6 @@
     }
     document.getElementById("searchInput").addEventListener("input", renderProjects);
 
-    // Pricing
     async function loadPricing() {
       let plans = DEFAULT_PLANS;
       try {
@@ -660,7 +659,6 @@
       `).join("");
     }
 
-    // Reviews
     async function loadReviews() {
       const grid = document.getElementById("reviewsGrid");
       const { data } = await db.from("reviews").select("*").eq("approved", true).order("created_at", { ascending: false });
