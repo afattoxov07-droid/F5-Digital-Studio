@@ -3,76 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>F5 Digital Studio — Global Web, Bot & CRM Engineering</title>
+  <title>F5 Digital Studio — Web, Bot, CRM & Raqamli Yechimlar</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050914; color: #f1f5f9; top: 0 !important; }
-    .glass { background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.16); }
-    .hero-glow { background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 62%); }
-    .card-hover { transition: all 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 18px 40px -15px rgba(14, 165, 233, 0.22); }
+    :root {
+      --bg-main: #040711;
+      --bg-surface: rgba(12, 19, 36, 0.82);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #6366f1;
+    }
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: #f1f5f9;
+      top: 0 !important;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.16), transparent),
+        radial-gradient(ellipse 55% 35% at 85% 15%, rgba(99, 102, 241, 0.11), transparent);
+    }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .surface-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.75);
+    }
+    .interactive-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 24px 48px -22px rgba(14, 165, 233, 0.22);
+    }
     .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; }
     #google_translate_element select {
-      background: #0f172a; color: #e2e8f0; border: 1px solid #334155;
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+      background: #0b1222;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
     }
     .goog-te-gadget { font-size: 0 !important; color: transparent !important; }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500 selection:text-white">
+<body class="antialiased selection:bg-sky-500 selection:text-slate-950">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-2">
-      <a href="#" class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2 shrink-0 notranslate">
-        <span class="bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 px-2.5 py-0.5 rounded-lg font-black">F5</span>
+  <!-- Topbar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#040711]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2.5 shrink-0 notranslate">
+        <span class="bg-gradient-to-br from-sky-400 via-cyan-300 to-indigo-500 text-slate-950 px-2.5 py-1 rounded-lg font-black text-xs sm:text-sm shadow-sm">F5</span>
         <span>DIGITAL STUDIO</span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-300">
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-300">
         <a href="#projects" class="hover:text-sky-400 transition">Portfolio</a>
         <a href="#calculator" class="hover:text-sky-400 transition">Kalkulyator</a>
         <a href="#pricing" class="hover:text-sky-400 transition">Tariflar</a>
-        <a href="#track" class="hover:text-sky-400 transition">Zakasni tekshirish</a>
+        <a href="#track" class="hover:text-sky-400 transition">Zakas holati</a>
         <a href="#reviews" class="hover:text-sky-400 transition">Sharhlar</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1" title="Tilni tanlang">
-          <span class="text-sm hidden sm:inline">🌐</span>
+        <div class="flex items-center gap-1.5" title="Tilni tanlang">
+          <span class="text-xs text-slate-400 hidden sm:inline">🌐</span>
           <div id="google_translate_element"></div>
         </div>
 
-        <button type="button" id="openProfileBtn" class="text-xs font-bold px-3 py-2 rounded-lg bg-gradient-to-r from-sky-500/20 to-indigo-500/20 text-sky-300 hover:text-white border border-sky-400/30 transition notranslate">
-          👤 <span id="navUserLabel">Profil (Gmail)</span>
+        <button type="button" id="openProfileBtn" class="text-xs font-semibold px-3 py-2 rounded-xl bg-sky-500/12 hover:bg-sky-500/20 text-sky-300 hover:text-white border border-sky-400/25 transition notranslate">
+          <span id="navUserLabel">Profil (Gmail)</span>
         </button>
 
-        <a href="admin.html" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition notranslate">
-          Admin
+        <a href="admin.html" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition notranslate">
+          Admin panel
         </a>
       </div>
     </div>
   </header>
 
   <!-- Mijoz Shaxsiy Kabineti -->
-  <section id="clientDashboard" class="hidden max-w-6xl mx-auto px-5 pt-8">
-    <div class="glass rounded-3xl p-6 sm:p-8 border border-sky-500/30 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+  <section id="clientDashboard" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-8">
+    <div class="surface-card rounded-3xl p-6 sm:p-8 border border-sky-500/25 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/90 pb-5">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">Mijoz Profili</span>
-          <h2 id="profileTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2">Xush kelibsiz!</h2>
-          <p id="profileEmail" class="text-xs text-sky-400 font-medium notranslate"></p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">Faol Mijoz Kabineti</span>
+          <h2 id="profileTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2.5">Xush kelibsiz!</h2>
+          <p id="profileEmail" class="text-xs text-sky-400 font-medium mt-0.5 notranslate"></p>
         </div>
         <div class="flex items-center gap-2.5">
-          <a href="#order" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">+ Yangi zakas</a>
-          <button type="button" id="clientLogoutBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-white text-xs font-semibold transition">Chiqish</button>
+          <a href="#order" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs shadow-md shadow-sky-500/15 hover:opacity-95 transition">+ Yangi buyurtma</a>
+          <button type="button" id="clientLogoutBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-600/90 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-semibold transition">Chiqish</button>
         </div>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-white mb-3">Mening buyurtmalarim</h3>
+        <h3 class="text-sm font-bold text-white mb-3.5">Mening buyurtmalarim</h3>
         <div id="myOrdersList" class="grid md:grid-cols-2 gap-4">
           <p class="text-xs text-slate-400">Yuklanmoqda…</p>
         </div>
@@ -81,98 +118,118 @@
   </section>
 
   <!-- Hero -->
-  <section class="hero-glow pt-20 pb-20 px-5 border-b border-slate-800/60">
+  <section class="pt-16 sm:pt-24 pb-20 px-4 sm:px-6 border-b border-slate-800/70">
     <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-sky-400 bg-sky-500/10 border border-sky-500/20 px-4 py-1.5 rounded-full mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        6 Kishilik Jamoa · Avtomatlashtirilgan Studiya
+      <div class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wide text-sky-300 bg-sky-500/10 border border-sky-400/20 px-4 py-1.5 rounded-full mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>6 kishilik muhandislik jamoasi · Shaffof jarayon va tezkor topshirish</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
-        Biznesingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">tezkor va daromad keltiruvchi</span> raqamli yechimlar
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+        Biznesingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">ishonchli va natijador</span> raqamli mahsulotlar
       </h1>
-      <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Gmail manzilingiz bilan profil oching, loyiha buyurtma bering va har bir bosqichni maxsus kod orqali jonli kuzatib boring.
+
+      <p class="text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto mb-9 leading-relaxed">
+        Veb-platformalar, Telegram botlar, CRM tizimlari va avtomatlashtirish yechimlarini loyihalaymiz. Gmail profilingiz orqali buyurtma bering va har bir bosqichni kuzatuv kodi bilan real vaqtda nazorat qiling.
       </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="#calculator" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:opacity-95 transition">
-          Narxni hisoblash
+
+      <div class="flex flex-wrap justify-center gap-3.5 mb-12">
+        <a href="#order" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 hover:opacity-95 transition">
+          Loyiha buyurtma qilish
         </a>
-        <button type="button" onclick="document.getElementById('openProfileBtn').click()" class="px-7 py-3.5 rounded-xl glass text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
-          Gmail bilan profil ochish
-        </button>
+        <a href="#calculator" class="px-7 py-3.5 rounded-xl surface-card text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
+          Narx kalkulyatori
+        </a>
+      </div>
+
+      <!-- Studio Highlights -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto pt-6 border-t border-slate-800/70 text-center tabular-nums">
+        <div>
+          <p class="text-xl sm:text-2xl font-extrabold text-white">3–7 kun</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">O‘rtacha tayyorlash muddati</p>
+        </div>
+        <div>
+          <p class="text-xl sm:text-2xl font-extrabold text-sky-400">24/7</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Buyurtma va holat nazorati</p>
+        </div>
+        <div>
+          <p class="text-xl sm:text-2xl font-extrabold text-emerald-400">100%</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Bulutli baza va sinxronlash</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Portfolio -->
-  <section id="projects" class="py-20 px-5 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+  <section id="projects" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-9 gap-4">
       <div>
-        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">PORTFOLIO</p>
-        <h2 class="text-3xl font-extrabold text-white">Bajarilgan loyihalar</h2>
+        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">PORTFOLIO</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Amalga oshirilgan loyihalar</h2>
       </div>
-      <input id="searchInput" type="search" placeholder="Loyiha nomi yoki texnologiya..." class="w-full sm:max-w-xs px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+      <input id="searchInput" type="search" placeholder="Nomi yoki texnologiya bo‘yicha qidirish..." class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
     </div>
     <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="col-span-full text-center py-10 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
+      <div class="col-span-full surface-card rounded-2xl text-center py-12 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
     </div>
   </section>
 
   <!-- Interactive Price Calculator -->
-  <section id="calculator" class="py-20 px-5 max-w-5xl mx-auto border-t border-slate-800/60">
-    <div class="glass rounded-3xl p-7 sm:p-10 border border-sky-500/20">
+  <section id="calculator" class="py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-slate-800/70">
+    <div class="surface-card rounded-3xl p-6 sm:p-10">
       <div class="mb-8">
-        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">INTERAKTIV KALKULYATOR</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyihangiz narxi va muddatini hisoblang</h2>
+        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">NARX KALKULYATORI</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyiha funksiyalari bo‘yicha hisob-kitob</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Kerakli modullarni tanlang — taxminiy narx va muddat avtomatik hisoblanadi.</p>
       </div>
 
-      <div class="grid md:grid-cols-5 gap-8 items-center">
-        <div class="md:col-span-3 space-y-3" id="calcOptions">
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
-            <span class="flex items-center gap-3 text-sm font-medium text-white">
-              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Landing Page" data-price="70" data-days="3" checked>
+      <div class="grid md:grid-cols-5 gap-7 items-center">
+        <div class="md:col-span-3 space-y-2.5" id="calcOptions">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 cursor-pointer hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-400 rounded" data-name="Landing Page" data-price="70" data-days="3" checked>
               Landing Page (Zamonaviy 1 sahifali sayt)
             </span>
-            <span class="text-xs font-bold text-sky-400 notranslate">$70</span>
+            <span class="text-xs font-bold text-sky-400 tabular-nums notranslate">$70</span>
           </label>
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
-            <span class="flex items-center gap-3 text-sm font-medium text-white">
-              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Admin Panel + Baza" data-price="80" data-days="3">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 cursor-pointer hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-400 rounded" data-name="Admin Panel + Baza" data-price="80" data-days="3">
               Admin Panel va Bulutli Ma’lumotlar Bazasi
             </span>
-            <span class="text-xs font-bold text-sky-400 notranslate">+$80</span>
+            <span class="text-xs font-bold text-sky-400 tabular-nums notranslate">+$80</span>
           </label>
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
-            <span class="flex items-center gap-3 text-sm font-medium text-white">
-              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Telegram Bot" data-price="60" data-days="2">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 cursor-pointer hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-400 rounded" data-name="Telegram Bot" data-price="60" data-days="2">
               Telegram Bot (Buyurtma va bildirishnoma)
             </span>
-            <span class="text-xs font-bold text-sky-400 notranslate">+$60</span>
+            <span class="text-xs font-bold text-sky-400 tabular-nums notranslate">+$60</span>
           </label>
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
-            <span class="flex items-center gap-3 text-sm font-medium text-white">
-              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="Online To'lov" data-price="50" data-days="2">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 cursor-pointer hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-400 rounded" data-name="Online To'lov" data-price="50" data-days="2">
               To‘lov tizimlari (Click / Payme / Stripe)
             </span>
-            <span class="text-xs font-bold text-sky-400 notranslate">+$50</span>
+            <span class="text-xs font-bold text-sky-400 tabular-nums notranslate">+$50</span>
           </label>
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 cursor-pointer hover:border-sky-400/40">
-            <span class="flex items-center gap-3 text-sm font-medium text-white">
-              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-500" data-name="100+ Til Tarjimasi" data-price="30" data-days="1">
+          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/90 cursor-pointer hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-3 text-xs sm:text-sm font-medium text-white">
+              <input type="checkbox" class="calc-item w-4 h-4 accent-sky-400 rounded" data-name="100+ Til Tarjimasi" data-price="30" data-days="1">
               Ko‘p tilli global versiya (100+ til)
             </span>
-            <span class="text-xs font-bold text-sky-400 notranslate">+$30</span>
+            <span class="text-xs font-bold text-sky-400 tabular-nums notranslate">+$30</span>
           </label>
         </div>
 
-        <div class="md:col-span-2 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 text-center space-y-4">
-          <p class="text-xs uppercase tracking-widest text-slate-400 font-bold">Taxminiy hisob-kitob</p>
+        <div class="md:col-span-2 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 text-center space-y-4 tabular-nums">
+          <p class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">Taxminiy hisob-kitob</p>
           <div>
             <p id="calcTotalUsd" class="text-4xl font-extrabold text-sky-400 notranslate">$70</p>
-            <p id="calcTotalUzs" class="text-xs text-slate-400 mt-1 notranslate">≈ 890 000 so‘m</p>
+            <p id="calcTotalUzs" class="text-xs text-slate-400 mt-1 notranslate">≈ 889 000 so‘m</p>
           </div>
-          <p class="text-xs text-slate-300">Tayyor bo‘lish muddati: <strong id="calcDays" class="text-emerald-400">3 kun</strong></p>
-          <button type="button" id="applyCalcBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs hover:opacity-95 transition">
+          <p class="text-xs text-slate-300">Tayyorlash muddati: <strong id="calcDays" class="text-emerald-400">3 kun</strong></p>
+          <button type="button" id="applyCalcBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs hover:opacity-95 transition">
             Shu tarkib bilan buyurtma berish ↓
           </button>
         </div>
@@ -181,66 +238,66 @@
   </section>
 
   <!-- Pricing -->
-  <section id="pricing" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
+  <section id="pricing" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-slate-800/70">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">TARIFLAR</p>
-      <h2 class="text-3xl font-extrabold text-white">Tayyor paketlar</h2>
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">TARIFLAR</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tayyor hamkorlik paketlari</h2>
     </div>
     <div id="pricingGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Order Form & Order Tracking -->
-  <section id="order" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60 grid lg:grid-cols-5 gap-8">
-    <div class="lg:col-span-3 glass rounded-3xl p-7 sm:p-9 border border-sky-500/20">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">BUYURTMA BERISH</p>
-      <h2 class="text-2xl font-extrabold text-white mb-2">Loyihangizni boshlaymiz</h2>
-      <p class="text-xs text-slate-400 mb-6">Zakas yuborilganda sizga kuzatuv kodi beriladi va jamoaga avtomatik vazifalar biriktiriladi.</p>
+  <section id="order" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-slate-800/70 grid lg:grid-cols-5 gap-8">
+    <div class="lg:col-span-3 surface-card rounded-3xl p-6 sm:p-9">
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">BUYURTMA BERISH</p>
+      <h2 class="text-2xl font-extrabold text-white mb-2">Loyihani boshlash uchun ariza</h2>
+      <p class="text-xs sm:text-sm text-slate-400 mb-6">Ariza yuborilgach, buyurtmani kuzatish uchun maxsus <strong class="text-slate-200">F5-XXXX</strong> kodi yaratiladi.</p>
 
       <form id="orderForm" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Ismingiz *</label>
-            <input id="clientName" required placeholder="Ismingiz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ismingiz *</label>
+            <input id="clientName" required placeholder="Masalan: Abdulloh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon / Telegram *</label>
-            <input id="clientContact" required placeholder="+998 20 000 57 88" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Telefon yoki Telegram *</label>
+            <input id="clientContact" required placeholder="+998 20 000 57 88 yoki @username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Gmail manzilingiz (profil uchun)</label>
-            <input id="clientGmail" type="email" placeholder="siz@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Gmail manzilingiz (profil uchun)</label>
+            <input id="clientGmail" type="email" placeholder="siz@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Xizmat yoki paket</label>
-            <input id="clientService" required value="Landing / Veb-sayt" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Xizmat yoki paket</label>
+            <input id="clientService" required value="Landing / Veb-sayt" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-sky-400 transition">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1.5">Qo‘shimcha izoh</label>
-          <textarea id="clientNote" rows="2" placeholder="Loyiha talablarini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Loyiha talablari va izoh</label>
+          <textarea id="clientNote" rows="3" placeholder="Sayt yoki bot qanday vazifalarni bajarishi kerakligini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/85 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"></textarea>
         </div>
 
-        <button type="submit" id="orderSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
-          Ariza yuborish
+        <button type="submit" id="orderSubmitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/15 hover:opacity-95 transition">
+          Arizani yuborish
         </button>
         <div id="orderMsg" class="text-xs text-center min-h-[20px]"></div>
       </form>
     </div>
 
     <!-- Order Tracking & Direct Contacts -->
-    <div id="track" class="lg:col-span-2 glass rounded-3xl p-7 sm:p-9 border border-indigo-500/20 flex flex-col justify-between">
+    <div id="track" class="lg:col-span-2 surface-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
       <div>
-        <p class="text-xs font-bold tracking-widest uppercase text-indigo-400 mb-2">ORDER TRACKING</p>
-        <h2 class="text-2xl font-extrabold text-white mb-2">Zakas holatini tekshirish</h2>
-        <p class="text-xs text-slate-400 mb-5">Buyurtma kodini kiriting (masalan: <span class="text-sky-300 notranslate">F5-4821</span>).</p>
+        <p class="text-xs font-bold tracking-widest uppercase text-indigo-400 mb-1.5">HOLATNI TEKSHIRISH</p>
+        <h2 class="text-2xl font-extrabold text-white mb-2">Buyurtmani kuzatish</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mb-5">Sizga berilgan kodni kiriting (masalan: <span class="text-sky-300 font-semibold notranslate">F5-4821</span>).</p>
 
         <form id="trackForm" class="flex gap-2 mb-5">
-          <input id="trackCodeInput" required placeholder="F5-XXXX" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white uppercase focus:outline-none focus:border-indigo-400 notranslate">
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition">
+          <input id="trackCodeInput" required placeholder="F5-XXXX" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white uppercase placeholder-slate-500 focus:outline-none focus:border-indigo-400 notranslate">
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition shrink-0">
             Tekshirish
           </button>
         </form>
@@ -248,37 +305,46 @@
         <div id="trackResult" class="text-xs text-slate-300 space-y-2.5"></div>
       </div>
 
-      <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-300 space-y-2 notranslate">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">To‘g‘ridan-to‘g‘ri aloqa</p>
-        <p>Telegram: <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-bold">@abdulloh20070804</a></p>
-        <p>Tel 1: <a href="tel:+998200005788" class="text-white hover:text-sky-400 font-semibold">+998 20 000 57 88</a></p>
-        <p>Tel 2: <a href="tel:+998200252920" class="text-white hover:text-sky-400 font-semibold">+998 20 025 29 20</a></p>
+      <div class="pt-6 mt-6 border-t border-slate-800/90 text-xs text-slate-300 space-y-2.5 notranslate">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Aloqa ma’lumotlari</p>
+        <div class="flex items-center justify-between py-1">
+          <span class="text-slate-400">Telegram:</span>
+          <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-bold">@abdulloh20070804</a>
+        </div>
+        <div class="flex items-center justify-between py-1 tabular-nums">
+          <span class="text-slate-400">Telefon 1:</span>
+          <a href="tel:+998200005788" class="text-white hover:text-sky-400 font-semibold">+998 20 000 57 88</a>
+        </div>
+        <div class="flex items-center justify-between py-1 tabular-nums">
+          <span class="text-slate-400">Telefon 2:</span>
+          <a href="tel:+998200252920" class="text-white hover:text-sky-400 font-semibold">+998 20 025 29 20</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Client Reviews -->
-  <section id="reviews" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
+  <section id="reviews" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-slate-800/70">
     <div class="mb-10">
-      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">MIJOZLAR FIKRI</p>
-      <h2 class="text-3xl font-extrabold text-white">Hamkorlarimiz bahosi</h2>
+      <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">MIJOZLAR FIKRI</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Hamkorlarimiz bahosi</h2>
     </div>
     <div id="reviewsGrid" class="grid md:grid-cols-3 gap-6 mb-10"></div>
 
-    <div class="glass rounded-2xl p-6 sm:p-8 max-w-2xl">
-      <h3 class="text-base font-bold text-white mb-4">Xizmatimiz haqida fikr qoldiring</h3>
+    <div class="surface-card rounded-2xl p-6 sm:p-8 max-w-2xl">
+      <h3 class="text-base font-bold text-white mb-4">Hamkorlik haqida fikr qoldiring</h3>
       <form id="reviewForm" class="space-y-3">
         <div class="grid sm:grid-cols-3 gap-3">
-          <input id="revName" required placeholder="Ismingiz *" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
-          <input id="revProject" placeholder="Loyiha nomi (ixtiyoriy)" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white">
-          <select id="revRating" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-amber-400 font-bold">
+          <input id="revName" required placeholder="Ismingiz *" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-xs text-white placeholder-slate-500">
+          <input id="revProject" placeholder="Loyiha nomi (ixtiyoriy)" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-xs text-white placeholder-slate-500">
+          <select id="revRating" class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-xs text-amber-400 font-bold">
             <option value="5">★★★★★ (5.0)</option>
             <option value="4">★★★★☆ (4.0)</option>
             <option value="3">★★★☆☆ (3.0)</option>
           </select>
         </div>
-        <textarea id="revComment" required rows="2" placeholder="Fikr va mulohazalaringiz..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white font-bold text-xs transition">
+        <textarea id="revComment" required rows="2" placeholder="Xizmat sifati va natija haqida yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-xs text-white placeholder-slate-500"></textarea>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-white font-bold text-xs transition">
           Sharh yuborish
         </button>
         <p id="revMsg" class="text-xs text-emerald-400"></p>
@@ -288,12 +354,12 @@
 
   <!-- Gmail Profile Login Modal -->
   <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass max-w-md w-full rounded-3xl p-6 sm:p-8 border border-sky-500/30 space-y-5 relative">
-      <button type="button" id="closeProfileModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+    <div class="surface-card max-w-md w-full rounded-3xl p-6 sm:p-8 border border-sky-500/25 space-y-5 relative">
+      <button type="button" id="closeProfileModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg leading-none">✕</button>
       <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">MIJOZ KABINETI</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">MIJOZ KABINETI</span>
         <h3 class="text-xl font-extrabold text-white mt-1">Gmail bilan profilga kirish</h3>
-        <p class="text-xs text-slate-400 mt-1">Ismingiz va Gmail manzilingizni kiriting — buyurtmalaringiz va kuzatuv kodlaringiz shaxsiy kabinetingizda saqlanadi.</p>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Ismingiz va Gmail manzilingizni kiriting — buyurtmalaringiz va kuzatuv kodlaringiz shaxsiy kabinetingizda ko‘rinadi.</p>
       </div>
 
       <form id="quickGmailForm" class="space-y-3.5">
@@ -305,7 +371,7 @@
           <label class="block text-xs text-slate-300 mb-1">Gmail manzilingiz *</label>
           <input id="quickGmail" type="email" required placeholder="namuna@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs hover:opacity-95 transition">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-bold text-xs hover:opacity-95 transition">
           Profilni ochish
         </button>
         <p id="gmailModalMsg" class="text-xs text-center text-rose-400"></p>
@@ -314,10 +380,10 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/70 py-8 px-5 text-xs text-slate-400">
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-xs text-slate-400 bg-[#040711]">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 notranslate">
-      <span>© 2026 F5 Digital Studio · @abdulloh20070804</span>
-      <div class="flex flex-wrap items-center gap-4">
+      <span class="font-medium text-slate-300">© 2026 F5 Digital Studio · @abdulloh20070804</span>
+      <div class="flex flex-wrap items-center gap-4 tabular-nums">
         <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-semibold">Telegram</a>
         <a href="tel:+998200005788" class="hover:text-white">+998 20 000 57 88</a>
         <a href="tel:+998200252920" class="hover:text-white">+998 20 025 29 20</a>
@@ -341,9 +407,9 @@
     const CLIENT_PROFILE_KEY = "f5_client_profile_v1";
 
     const DEFAULT_PLANS = [
-      { id: "p1", name: "Start", price: "$70 / 850 000 so‘m", description: "Tezkor landing page va tashrif qog‘ozi saytlar uchun", features: ["Zamonaviy 1 sahifali dizayn", "Mobil qurilmalarga moslashuv", "100+ tillarga tarjima tizimi", "3 kunda tayyor"], popular: false },
-      { id: "p2", name: "Biznes", price: "$150 / 1 800 000 so‘m", description: "To‘liq boshqaruv panelli kompaniya yoki katalog sayti", features: ["Ko‘p sahifali sayt + Admin panel", "Global bulutli ma’lumotlar bazasi", "SEO va tezkor yuklanish", "7 kunda tayyor"], popular: true },
-      { id: "p3", name: "Pro Tizim", price: "$300+ / 3 500 000 so‘m+", description: "Onlayn do‘kon, CRM yoki Telegram Web App ekotizimi", features: ["Maxsus CRM va rollar tizimi", "Telegram Bot + To‘lov integratsiya", "Real-vaqt analitika va hisobotlar", "1 oy bepul texnik yordam"], popular: false }
+      { id: "p1", name: "Start", price: "$70 / 889 000 so‘m", description: "Tezkor landing page va tashrif qog‘ozi saytlar uchun", features: ["Zamonaviy 1 sahifali dizayn", "Mobil qurilmalarga moslashuv", "100+ tillarga tarjima tizimi", "3 kunda tayyor"], popular: false },
+      { id: "p2", name: "Biznes", price: "$150 / 1 905 000 so‘m", description: "Boshqaruv panelli kompaniya yoki katalog sayti", features: ["Ko‘p sahifali sayt + Admin panel", "Global bulutli ma’lumotlar bazasi", "SEO va tezkor yuklanish", "7 kunda tayyor"], popular: true },
+      { id: "p3", name: "Pro Tizim", price: "$300+ / 3 810 000 so‘m+", description: "Onlayn do‘kon, CRM yoki Telegram bot ekotizimi", features: ["Maxsus CRM va rollar tizimi", "Telegram Bot + To‘lov integratsiya", "Real-vaqt analitika va hisobotlar", "1 oy bepul texnik yordam"], popular: false }
     ];
 
     const DEFAULT_ROLES = [
@@ -395,21 +461,21 @@
       const { data } = await db.from("orders").select("*").eq("user_email", email.toLowerCase()).order("created_at", { ascending: false });
       const list = data || [];
       if (!list.length) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400">Hozircha ushbu Gmail bilan berilgan zakaslar yo‘q. Quyidagi formadan buyurtma bering.</div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 text-xs text-slate-400">Hozircha ushbu Gmail bilan berilgan zakaslar yo‘q. Quyidagi formadan buyurtma bering.</div>`;
         return;
       }
       box.innerHTML = list.map(o => `
-        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-black px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 notranslate">${esc(o.tracking_code || "F5")}</span>
+              <span class="text-xs font-black px-2.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 tabular-nums notranslate">${esc(o.tracking_code || "F5")}</span>
               <span class="text-[11px] font-bold text-emerald-400">${esc(o.status)}</span>
             </div>
             <p class="text-sm font-bold text-white mt-1.5">${esc(o.service)}</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${new Date(o.created_at).toLocaleString("uz-UZ")}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">${new Date(o.created_at).toLocaleString("uz-UZ")}</p>
           </div>
-          <button type="button" onclick="trackByCode('${esc(o.tracking_code)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold text-white transition">
-            Holatni ko‘rish
+          <button type="button" onclick="trackByCode('${esc(o.tracking_code)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-400 hover:text-slate-950 text-xs font-bold text-white transition shrink-0">
+            Holati
           </button>
         </div>
       `).join("");
@@ -555,8 +621,8 @@
       );
 
       btn.disabled = false;
-      msg.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 mt-2">
-        Arizangiz qabul qilindi! Kuzatuv kodingiz: <strong class="text-white text-sm select-all notranslate">${trackingCode}</strong>
+      msg.innerHTML = `<div class="p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 mt-2 tabular-nums">
+        Arizangiz qabul qilindi! Kuzatuv kodi: <strong class="text-white text-sm select-all notranslate">${trackingCode}</strong>
       </div>`;
       if (activeEmail) loadMyOrders(activeEmail);
     });
@@ -579,25 +645,25 @@
       const pct = list.length ? Math.round((done / list.length) * 100) : 10;
 
       box.innerHTML = `
-        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between">
+        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3 tabular-nums">
+          <div class="flex items-center justify-between gap-2">
             <strong class="text-white text-sm">${esc(order.service)}</strong>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300">${esc(order.status)}</span>
           </div>
           <div>
             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-              <span>Tayyor bo‘lish darajasi</span>
+              <span>Bajarilish darajasi</span>
               <span class="text-emerald-400 font-bold">${pct}%</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${pct}%"></div>
+              <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style="width:${pct}%"></div>
             </div>
           </div>
           <div class="space-y-1.5 pt-1">
             ${list.map(t => `
-              <div class="flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-1.5">
+              <div class="flex items-center justify-between text-[11px] border-t border-slate-800/80 pt-1.5 gap-2">
                 <span class="text-slate-300">${esc(t.role_title)}</span>
-                <span class="${t.status === "Bajarildi" ? "text-emerald-400" : t.status === "Jarayonda" ? "text-amber-400" : "text-slate-500"} font-semibold">${esc(t.status)}</span>
+                <span class="${t.status === "Bajarildi" ? "text-emerald-400" : t.status === "Jarayonda" ? "text-amber-400" : "text-slate-500"} font-semibold shrink-0">${esc(t.status)}</span>
               </div>
             `).join("")}
           </div>
@@ -616,19 +682,20 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const items = allProjects.filter(p => !q || `${p.title} ${p.description} ${p.tech}`.toLowerCase().includes(q));
       if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-8 text-center text-xs text-slate-400">Hozircha loyihalar topilmadi.</div>`;
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-2xl p-10 text-center text-xs sm:text-sm text-slate-400">Hozircha loyihalar topilmadi. Admin panel orqali yangi loyiha qo‘shishingiz mumkin.</div>`;
         return;
       }
       grid.innerHTML = items.map(p => `
-        <article class="glass card-hover rounded-2xl overflow-hidden flex flex-col">
+        <article class="surface-card interactive-card rounded-2xl overflow-hidden flex flex-col">
           ${p.image_url
-            ? `<div class="h-44 overflow-hidden bg-slate-900"><img src="${esc(p.image_url)}" class="w-full h-full object-cover"></div>`
-            : `<div class="h-44 bg-slate-900 flex items-center justify-center text-sky-400/40 font-black text-3xl notranslate">F5</div>`
+            ? `<div class="h-44 overflow-hidden bg-slate-900"><img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover"></div>`
+            : `<div class="h-44 bg-gradient-to-br from-slate-900 to-slate-950 flex items-center justify-center text-sky-400/35 font-black text-3xl border-b border-slate-800/70 notranslate">F5</div>`
           }
           <div class="p-5 flex-1 flex flex-col">
+            ${p.tech ? `<span class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1.5">${esc(p.tech)}</span>` : ""}
             <h3 class="text-base font-bold text-white mb-1.5">${esc(p.title)}</h3>
             <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-1">${esc(p.description || "")}</p>
-            ${p.url ? `<a href="${esc(p.url)}" target="_blank" class="text-center py-2 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-xs font-bold text-white transition">Saytni ko‘rish ↗</a>` : ""}
+            ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="text-center py-2.5 rounded-xl bg-slate-900 hover:bg-sky-400 hover:text-slate-950 border border-slate-700/80 text-xs font-bold text-white transition">Loyihani ko‘rish ↗</a>` : ""}
           </div>
         </article>
       `).join("");
@@ -642,15 +709,15 @@
         if (data && data.length) plans = data;
       } catch {}
       document.getElementById("pricingGrid").innerHTML = plans.map(pl => `
-        <div class="glass card-hover rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/30" : ""}">
-          ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-black uppercase px-3 py-1 rounded-full">Ommabop</span>` : ""}
+        <div class="surface-card interactive-card rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/25" : ""}">
+          ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-black uppercase px-3 py-1 rounded-full">Tavsiya etiladi</span>` : ""}
           <h3 class="text-lg font-bold text-white">${esc(pl.name)}</h3>
-          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2">${esc(pl.price)}</p>
-          <p class="text-xs text-slate-400 mb-5">${esc(pl.description || "")}</p>
-          <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-1">
+          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2 tabular-nums">${esc(pl.price)}</p>
+          <p class="text-xs text-slate-400 mb-5 leading-relaxed">${esc(pl.description || "")}</p>
+          <ul class="space-y-2.5 text-xs text-slate-300 mb-6 flex-1">
             ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${esc(f)}</span></li>`).join("")}
           </ul>
-          <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs ${pl.popular ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white" : "bg-slate-800 text-white"}">Tanlash</a>
+          <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs transition ${pl.popular ? "bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 hover:opacity-95" : "bg-slate-900 hover:bg-slate-800 text-white border border-slate-700/80"}">Paketni tanlash</a>
         </div>
       `).join("");
     }
@@ -664,12 +731,12 @@
         { client_name: "Jamshid", project_name: "Korporativ Sayt", rating: 5, comment: "Dizayn va tezlik a’lo darajada, belgilangan muddatda topshirishdi." }
       ];
       grid.innerHTML = list.map(r => `
-        <div class="glass p-6 rounded-2xl space-y-3">
+        <div class="surface-card p-6 rounded-2xl space-y-3">
           <div class="text-amber-400 text-xs tracking-wider notranslate">${"★".repeat(r.rating || 5)}</div>
           <p class="text-xs text-slate-300 leading-relaxed">"${esc(r.comment)}"</p>
-          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
             <strong class="text-white">${esc(r.client_name)}</strong>
-            <span class="text-slate-500">${esc(r.project_name || "Mijoz")}</span>
+            <span class="text-slate-500">${esc(r.project_name || "Hamkor")}</span>
           </div>
         </div>
       `).join("");
