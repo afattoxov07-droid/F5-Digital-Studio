@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>F5 Digital Studio — Zamonaviy Veb va Raqamli Yechimlar</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #060b16; color: #f1f5f9; }
@@ -27,8 +26,8 @@
         <a href="#projects" class="hover:text-sky-400 transition">Loyihalar</a>
         <a href="#contact" class="hover:text-sky-400 transition">Bog‘lanish</a>
       </nav>
-      <a href="#contact" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:opacity-90 transition">
-        Loyiha boshlash
+      <a href="admin.html" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:opacity-90 transition">
+        Admin panel
       </a>
     </div>
   </header>
@@ -43,14 +42,14 @@
         Biznesingizni yangi bosqichga olib chiquvchi <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">raqamli mahsulotlar</span>
       </h1>
       <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Tezkor veb-saytlar, murakkab boshqaruv tizimlari, Telegram botlar va zamonaviy UI/UX dizayn yechimlarini noldan tayyorlab ishga tushiramiz.
+        Tezkor veb-saytlar, boshqaruv tizimlari, Telegram botlar va zamonaviy interfeyslarni noldan tayyorlab ishga tushiramiz.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/20 hover:opacity-95 transition">
           Bajarilgan loyihalarni ko‘rish
         </a>
-        <a href="#services" class="px-6 py-3.5 rounded-xl glass text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
-          Xizmatlar bilan tanishish
+        <a href="#contact" class="px-6 py-3.5 rounded-xl glass text-slate-200 font-semibold text-sm hover:border-sky-400/40 transition">
+          Buyurtma berish
         </a>
       </div>
     </div>
@@ -66,47 +65,44 @@
       <div class="glass p-7 rounded-2xl">
         <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-extrabold text-lg mb-5">01</div>
         <h3 class="text-lg font-bold text-white mb-2">Veb-sayt va Web-ilovalar</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Landing sahifalar, korporativ saytlar, onlayn do‘konlar va yuqori tezlikda ishlovchi SPA/PWA tizimlar.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Landing sahifalar, korporativ saytlar, onlayn do‘konlar va tezkor web-ilovalar.</p>
       </div>
       <div class="glass p-7 rounded-2xl">
         <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-extrabold text-lg mb-5">02</div>
         <h3 class="text-lg font-bold text-white mb-2">Admin panel va CRM</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Ma’lumotlar bazasi, buyurtmalar, ombor va foydalanuvchilarni real vaqtda boshqarish imkonini beruvchi panellar.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Buyurtmalar, mahsulotlar va foydalanuvchilarni qulay boshqarish tizimlari.</p>
       </div>
       <div class="glass p-7 rounded-2xl">
         <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-extrabold text-lg mb-5">03</div>
         <h3 class="text-lg font-bold text-white mb-2">Avtomatlashtirish va Botlar</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Telegram Web App, to‘lov tizimlari integratsiyasi va biznes jarayonlarini avtomatlashtiruvchi API yechimlar.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Telegram botlar, avtomatlashtirish skriptlari va tashqi servislar bilan integratsiya.</p>
       </div>
     </div>
   </section>
 
-  <!-- Live Projects from Supabase -->
+  <!-- Projects -->
   <section id="projects" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
       <div>
         <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">PORTFOLIO</p>
-        <h2 class="text-3xl font-extrabold text-white">Tanlangan loyihalar</h2>
+        <h2 class="text-3xl font-extrabold text-white">Joylangan loyihalar</h2>
       </div>
-      <p class="text-sm text-slate-400">Admin panel orqali qo‘shilgan loyihalar real vaqtda yangilanadi.</p>
+      <a href="admin.html" class="text-xs font-semibold text-sky-400 hover:underline">+ Admin paneldan loyiha qo‘shish</a>
     </div>
-
-    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="col-span-full text-center py-12 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
-    </div>
+    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- Contact -->
   <section id="contact" class="py-20 px-5 max-w-4xl mx-auto">
     <div class="glass rounded-3xl p-8 sm:p-12 text-center border border-sky-500/20">
       <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-3">HAMKORLIK</p>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">G‘oyangiz bormi? Birga amalga oshiramiz</h2>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">Loyiha boshlashga tayyormisiz?</h2>
       <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto mb-8">
-        Loyiha bo‘yicha bepul maslahat olish va narxni hisoblatish uchun biz bilan bog‘laning.
+        G‘oyangiz va talablaringizni yuboring — sizga mos yechim va muddatlarni aytib beramiz.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="https://t.me/abdulloh20070804" target="_blank" class="px-6 py-3.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm hover:bg-sky-400 transition">
-          Telegram orqali yozish
+        <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm hover:bg-sky-400 transition">
+          Telegram orqali bog‘lanish
         </a>
         <a href="tel:+998200005788" class="px-6 py-3.5 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-700 transition">
           +998 20 000 57 88
@@ -123,51 +119,50 @@
   </footer>
 
   <script>
-    const SUPABASE_URL = "https://jwioohfplhihitkaqzgb.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_CfVaN6Idv45rDK_QlrhH6g_BikWaRd8";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const STORAGE_KEY = "f5_studio_projects_v1";
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
 
-    function esc(str) {
-      return String(str ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    async function loadPublicProjects() {
+    function loadProjects() {
       const grid = document.getElementById("projectsGrid");
-      const { data, error } = await db
-        .from("projects")
-        .select("*")
-        .eq("published", true)
-        .order("created_at", { ascending: false });
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const items = raw.filter(p => p.published);
 
-      if (error) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-rose-400 text-sm">Loyihalarni yuklashda xatolik: ${esc(error.message)}</div>`;
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full glass rounded-2xl p-10 text-center">
+            <p class="text-slate-300 font-semibold mb-2">Hozircha e’lon qilingan loyihalar yo‘q</p>
+            <p class="text-xs text-slate-400 mb-5">Yangi loyiha qo‘shish uchun admin panelga kiring.</p>
+            <a href="admin.html" class="inline-block px-4 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">Admin panelga o‘tish</a>
+          </div>
+        `;
         return;
       }
 
-      if (!data || !data.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 glass rounded-2xl text-slate-400 text-sm">Hozircha e’lon qilingan loyihalar yo‘q. Tez orada qo‘shiladi!</div>`;
-        return;
-      }
-
-      grid.innerHTML = data.map(p => `
+      grid.innerHTML = items.map(p => `
         <article class="glass rounded-2xl overflow-hidden flex flex-col hover:border-sky-400/40 transition group">
-          ${p.image_url
-            ? `<div class="h-48 overflow-hidden bg-slate-900"><img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></div>`
+          ${p.image
+            ? `<div class="h-48 overflow-hidden bg-slate-900"><img src="${esc(p.image)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"></div>`
             : `<div class="h-48 bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-sky-400/50 font-extrabold text-2xl">F5</div>`
           }
           <div class="p-6 flex-1 flex flex-col">
             <h3 class="text-lg font-bold text-white mb-2">${esc(p.title)}</h3>
             <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">${esc(p.description || "Tavsif kiritilmagan.")}</p>
-            ${p.tech ? `<div class="flex flex-wrap gap-1.5 mb-5">${p.tech.split(",").map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(t.trim())}</span>`).join("")}</div>` : ""}
-            ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">Saytni ko‘rish ↗</a>` : ""}
+            ${p.tech
+              ? `<div class="flex flex-wrap gap-1.5 mb-5">\${p.tech.split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(t)}</span>`).join("")}</div>`
+              : ""
+            }
+            ${p.url
+              ? `<a href="\${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">Saytni ko‘rish ↗</a>`
+              : ""
+            }
           </div>
         </article>
       `).join("");
     }
 
-    loadPublicProjects();
+    loadProjects();
   </script>
 </body>
 </html>
