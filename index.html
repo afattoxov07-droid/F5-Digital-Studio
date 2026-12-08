@@ -3,37 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>F5 Digital Studio — Zamonaviy Veb, Bot va CRM Yechimlar</title>
+  <title>F5 Digital Studio — Global Web, Bot & CRM Solutions</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050914; color: #f1f5f9; }
-    .glass { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.14); }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050914; color: #f1f5f9; top: 0 !important; }
+    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(56, 189, 248, 0.16); }
     .hero-glow { background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.22), transparent 62%); }
     .card-hover { transition: all 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 18px 40px -15px rgba(14, 165, 233, 0.2); }
+    .card-hover:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 18px 40px -15px rgba(14, 165, 233, 0.22); }
+    /* Google Translate yuqori panelini yashirish */
+    .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; }
+    #google_translate_element select {
+      background: #0f172a; color: #e2e8f0; border: 1px solid #334155;
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+    }
+    .goog-te-gadget { font-size: 0 !important; color: transparent !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500 selection:text-white">
 
   <!-- Navbar -->
   <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
-        <span class="bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 px-2.5 py-0.5 rounded-lg font-black shadow-md shadow-sky-500/20">F5</span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2 shrink-0 notranslate">
+        <span class="bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 px-2.5 py-0.5 rounded-lg font-black">F5</span>
         <span>DIGITAL STUDIO</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300 font-medium">
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300 font-medium">
         <a href="#services" class="hover:text-sky-400 transition">Xizmatlar</a>
         <a href="#projects" class="hover:text-sky-400 transition">Portfolio</a>
         <a href="#pricing" class="hover:text-sky-400 transition">Tariflar</a>
         <a href="#order" class="hover:text-sky-400 transition">Buyurtma</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="#order" class="hidden sm:inline-block text-xs font-bold px-4 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:opacity-90 transition">
-          Loyiha boshlash
+
+      <div class="flex items-center gap-2">
+        <!-- Barcha tillarga tarjima -->
+        <div class="flex items-center gap-1.5" title="Tilni tanlang / Select language">
+          <span class="text-sm hidden sm:inline">🌐</span>
+          <div id="google_translate_element"></div>
+        </div>
+
+        <a href="#order" class="hidden sm:inline-block text-xs font-bold px-3.5 py-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 text-white hover:opacity-90 transition">
+          Buyurtma
         </a>
-        <a href="admin.html" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition">
+        <a href="admin.html" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-800/90 text-slate-300 hover:text-white border border-slate-700 transition notranslate">
           Admin
         </a>
       </div>
@@ -45,13 +61,13 @@
     <div class="max-w-4xl mx-auto text-center">
       <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-sky-400 bg-sky-500/10 border border-sky-500/20 px-4 py-1.5 rounded-full mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        Yangi buyurtmalar uchun ochiqmiz
+        Global Digital Engineering · 24/7 Online
       </div>
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
         Biznesingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">tezkor va daromad keltiruvchi</span> raqamli yechimlar
       </h1>
       <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Zamonaviy veb-saytlar, murakkab CRM va admin panellar, Telegram Web App hamda avtomatlashtirilgan savdo tizimlarini noldan ishlab chiqamiz.
+        Zamonaviy veb-saytlar, murakkab CRM va admin panellar, Telegram Web App hamda avtomatlashtirilgan savdo tizimlarini dunyo standartlari asosida ishlab chiqamiz.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="#order" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-sky-500/25 hover:opacity-95 transition">
@@ -62,15 +78,14 @@
         </a>
       </div>
 
-      <!-- Metrics -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mt-14 pt-10 border-t border-slate-800/70">
         <div>
           <p class="text-2xl sm:text-3xl font-extrabold text-white">25+</p>
           <p class="text-xs text-slate-400 mt-1">Topshirilgan loyihalar</p>
         </div>
         <div>
-          <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">99.9%</p>
-          <p class="text-xs text-slate-400 mt-1">Barqaror ishlash</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-sky-400">100+</p>
+          <p class="text-xs text-slate-400 mt-1">Qo‘llab-quvvatlanadigan tillar</p>
         </div>
         <div>
           <p class="text-2xl sm:text-3xl font-extrabold text-white">3–10 kun</p>
@@ -78,7 +93,7 @@
         </div>
         <div>
           <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">24/7</p>
-          <p class="text-xs text-slate-400 mt-1">Texnik qo‘llab-quvvatlash</p>
+          <p class="text-xs text-slate-400 mt-1">Global bulutli tizim</p>
         </div>
       </div>
     </div>
@@ -92,31 +107,31 @@
     </div>
     <div class="grid md:grid-cols-3 gap-6">
       <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-extrabold text-lg mb-5">01</div>
+        <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">01</div>
         <h3 class="text-lg font-bold text-white mb-2">Veb-sayt va Landing Page</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Yuqori konversiyali landing sahifalar, korporativ saytlar, kataloglar va mobil qurilmalarga moslashgan PWA ilovalar.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Yuqori konversiyali landing sahifalar, korporativ saytlar, kataloglar va barcha qurilmalarga moslashgan PWA ilovalar.</p>
       </div>
       <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-extrabold text-lg mb-5">02</div>
+        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">02</div>
         <h3 class="text-lg font-bold text-white mb-2">Admin Panel va CRM</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Savdo, ombor, mijozlar bazasi, kuryerlik va moliyaviy hisobotlarni real vaqtda boshqarish tizimlari.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Savdo, ombor, mijozlar bazasi, kuryerlik va moliyaviy hisobotlarni real vaqtda bulut orqali boshqarish tizimlari.</p>
       </div>
       <div class="glass card-hover p-7 rounded-2xl">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-extrabold text-lg mb-5">03</div>
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-extrabold text-lg mb-5 notranslate">03</div>
         <h3 class="text-lg font-bold text-white mb-2">Telegram Bot va Mini App</h3>
-        <p class="text-sm text-slate-400 leading-relaxed">Onlayn do‘kon botlar, to‘lov tizimlari (Click, Payme) integratsiyasi va biznes jarayonlarini avtomatlashtirish.</p>
+        <p class="text-sm text-slate-400 leading-relaxed">Onlayn do‘kon botlar, xalqaro va mahalliy to‘lov tizimlari integratsiyasi hamda biznes jarayonlarini avtomatlashtirish.</p>
       </div>
     </div>
   </section>
 
-  <!-- Portfolio -->
+  <!-- Portfolio (Supabase Global) -->
   <section id="projects" class="py-20 px-5 max-w-6xl mx-auto border-t border-slate-800/60">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
       <div>
         <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">PORTFOLIO</p>
         <h2 class="text-3xl font-extrabold text-white">Bajarilgan loyihalar</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-2" id="filterTabs">
+      <div class="flex flex-wrap items-center gap-2">
         <button data-cat="ALL" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Barchasi</button>
         <button data-cat="Veb-sayt" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Veb-sayt</button>
         <button data-cat="Admin / CRM" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white">Admin / CRM</button>
@@ -128,7 +143,9 @@
       <input id="searchInput" type="search" placeholder="Loyiha nomi yoki texnologiya bo‘yicha qidirish..." class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
     </div>
 
-    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="col-span-full text-center py-12 text-slate-400 text-sm">Loyihalar yuklanmoqda…</div>
+    </div>
   </section>
 
   <!-- Pricing -->
@@ -141,21 +158,21 @@
     <div id="pricingGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Order & Contact Form -->
+  <!-- Order Form -->
   <section id="order" class="py-20 px-5 max-w-5xl mx-auto border-t border-slate-800/60">
     <div class="glass rounded-3xl p-7 sm:p-12 border border-sky-500/20 grid md:grid-cols-5 gap-8 items-center">
       <div class="md:col-span-2 space-y-4">
         <p class="text-xs font-bold tracking-widest uppercase text-sky-400">BUYURTMA BERISH</p>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Loyihangizni bugun boshlaymiz</h2>
         <p class="text-sm text-slate-400 leading-relaxed">
-          Ma’lumotlaringizni qoldiring — 30 daqiqa ichida bog‘lanib, loyiha rejasi va aniq narxini taqdim etamiz.
+          Dunyoning qayerida bo‘lishingizdan qat’i nazar, ma’lumotlaringizni qoldiring — tez orada bog‘lanamiz.
         </p>
         <div class="pt-3 space-y-2.5 text-sm">
-          <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-sky-400 hover:underline font-semibold">
+          <a href="https://t.me/abdulloh20070804" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-sky-400 hover:underline font-semibold notranslate">
             <span>Telegram:</span> <span>@abdulloh20070804</span>
           </a>
-          <a href="tel:+998200005788" class="flex items-center gap-2.5 text-slate-300 hover:text-white font-semibold">
-            <span>Telefon:</span> <span>+998 20 000 57 88</span>
+          <a href="tel:+998200005788" class="flex items-center gap-2.5 text-slate-300 hover:text-white font-semibold notranslate">
+            <span>Tel:</span> <span>+998 20 000 57 88</span>
           </a>
         </div>
       </div>
@@ -167,7 +184,7 @@
             <input id="clientName" required placeholder="Ismingiz" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon yoki Telegram *</label>
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon / WhatsApp / Telegram *</label>
             <input id="clientContact" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
           </div>
         </div>
@@ -187,7 +204,7 @@
           <textarea id="clientNote" rows="3" placeholder="Qanday sayt yoki tizim kerakligini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
+        <button type="submit" id="orderSubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
           Ariza yuborish
         </button>
         <p id="orderMsg" class="text-xs text-center text-emerald-400 min-h-[18px]"></p>
@@ -198,63 +215,59 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800/70 py-8 px-5 text-xs text-slate-500">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span>© 2026 F5 Digital Studio. Barcha huquqlar himoyalangan.</span>
+      <span class="notranslate">© 2026 F5 Digital Studio. All rights reserved.</span>
       <div class="flex items-center gap-4">
-        <a href="https://t.me/abdulloh20070804" target="_blank" class="hover:text-sky-400">Telegram</a>
-        <a href="admin.html" class="hover:text-sky-400">Admin panel</a>
+        <a href="https://t.me/abdulloh20070804" target="_blank" class="hover:text-sky-400 notranslate">Telegram</a>
+        <a href="admin.html" class="hover:text-sky-400 notranslate">Admin panel</a>
       </div>
     </div>
   </footer>
 
+  <!-- Google Translate Init -->
   <script>
-    const PROJECTS_KEY = "f5_studio_projects_v2";
-    const ORDERS_KEY = "f5_studio_orders_v2";
-    const PLANS_KEY = "f5_studio_plans_v2";
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'uz',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Supabase Global Data -->
+  <script>
+    const SUPABASE_URL = "https://jwioohfplhihitkaqzgb.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_CfVaN6Idv45rDK_QlrhH6g_BikWaRd8";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const DEFAULT_PLANS = [
-      {
-        id: "p1",
-        name: "Start",
-        price: "800 000 so‘m",
-        desc: "Tezkor landing page va tashrif qog‘ozi saytlar uchun",
-        features: ["Zamonaviy 1 sahifali dizayn", "Mobil qurilmalarga moslashuv", "Telegramga ariza yuborish", "3 kunda tayyor"],
-        popular: false
-      },
-      {
-        id: "p2",
-        name: "Biznes",
-        price: "1 800 000 so‘m",
-        desc: "To‘liq boshqaruv panelli kompaniya yoki katalog sayti",
-        features: ["Ko‘p sahifali sayt + Admin panel", "Mahsulot va loyihalar boshqaruvi", "SEO va tezkor yuklanish", "7 kunda tayyor"],
-        popular: true
-      },
-      {
-        id: "p3",
-        name: "Pro Tizim",
-        price: "3 500 000 so‘m+",
-        desc: "Onlayn do‘kon, CRM yoki Telegram Web App ekotizimi",
-        features: ["Maxsus CRM va rollar tizimi", "Telegram Bot + To‘lov integratsiya", "Ma’lumotlar bazasi va analitika", "1 oy bepul texnik yordam"],
-        popular: false
-      }
+      { id: "p1", name: "Start", price: "$70 / 850 000 so‘m", description: "Tezkor landing page va tashrif qog‘ozi saytlar uchun", features: ["Zamonaviy 1 sahifali dizayn", "Mobil qurilmalarga moslashuv", "100+ tillarga tarjima tizimi", "3 kunda tayyor"], popular: false },
+      { id: "p2", name: "Biznes", price: "$150 / 1 800 000 so‘m", description: "To‘liq boshqaruv panelli kompaniya yoki katalog sayti", features: ["Ko‘p sahifali sayt + Admin panel", "Global bulutli ma’lumotlar bazasi", "SEO va tezkor yuklanish", "7 kunda tayyor"], popular: true },
+      { id: "p3", name: "Pro Tizim", price: "$300+ / 3 500 000 so‘m+", description: "Onlayn do‘kon, CRM yoki Telegram Web App ekotizimi", features: ["Maxsus CRM va rollar tizimi", "Telegram Bot + To‘lov integratsiya", "Real-vaqt analitika va hisobotlar", "1 oy bepul texnik yordam"], popular: false }
     ];
 
     const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
 
+    let allProjects = [];
     let activeCat = "ALL";
 
-    function renderPricing() {
-      const plans = JSON.parse(localStorage.getItem(PLANS_KEY) || "null") || DEFAULT_PLANS;
-      const grid = document.getElementById("pricingGrid");
-      grid.innerHTML = plans.map(pl => `
+    async function loadPricing() {
+      let plans = DEFAULT_PLANS;
+      try {
+        const { data, error } = await db.from("plans").select("*").order("sort_order", { ascending: true });
+        if (!error && data && data.length) plans = data;
+      } catch {}
+
+      document.getElementById("pricingGrid").innerHTML = plans.map(pl => `
         <div class="glass card-hover rounded-2xl p-7 flex flex-col relative ${pl.popular ? "border-sky-400/50 ring-1 ring-sky-400/30" : ""}">
           ${pl.popular ? `<span class="absolute -top-3 right-5 bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">Ommabop</span>` : ""}
           <h3 class="text-lg font-bold text-white">${esc(pl.name)}</h3>
-          <p class="text-2xl font-extrabold text-sky-400 mt-2 mb-2">${esc(pl.price)}</p>
-          <p class="text-xs text-slate-400 mb-6">${esc(pl.desc)}</p>
+          <p class="text-xl font-extrabold text-sky-400 mt-2 mb-2">${esc(pl.price)}</p>
+          <p class="text-xs text-slate-400 mb-6">${esc(pl.description || "")}</p>
           <ul class="space-y-2.5 text-xs text-slate-300 mb-7 flex-1">
-            ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>\${esc(f)}</span></li>`).join("")}
+            ${(pl.features || []).map(f => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${esc(f)}</span></li>`).join("")}
           </ul>
           <a href="#order" onclick="document.getElementById('clientService').value='${esc(pl.name)} paketi'" class="block text-center py-2.5 rounded-xl font-bold text-xs transition ${pl.popular ? "bg-gradient-to-r from-sky-500 to-indigo-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-white"}">
             Tanlash
@@ -263,16 +276,31 @@
       `).join("");
     }
 
+    async function fetchProjects() {
+      const grid = document.getElementById("projectsGrid");
+      const { data, error } = await db
+        .from("projects")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-rose-400 text-sm">Yuklashda xatolik: ${esc(error.message)}</div>`;
+        return;
+      }
+      allProjects = data || [];
+      renderProjects();
+    }
+
     function renderProjects() {
       const grid = document.getElementById("projectsGrid");
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const raw = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
 
-      const items = raw.filter(p => {
-        if (!p.published) return false;
-        if (activeCat !== "ALL" && (p.category || "Veb-sayt") !== activeCat) return false;
+      const items = allProjects.filter(p => {
+        const cat = p.category || "Veb-sayt";
+        if (activeCat !== "ALL" && cat !== activeCat) return false;
         if (q) {
-          const hay = `${p.title} ${p.description} ${p.tech} ${p.category}`.toLowerCase();
+          const hay = `${p.title} ${p.description} ${p.tech} ${cat}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -281,9 +309,8 @@
       if (!items.length) {
         grid.innerHTML = `
           <div class="col-span-full glass rounded-2xl p-10 text-center">
-            <p class="text-slate-300 font-semibold mb-1">Mos loyihalar topilmadi</p>
-            <p class="text-xs text-slate-400 mb-4">Boshqa filtrni tanlang yoki admin paneldan yangi loyiha qo‘shing.</p>
-            <a href="admin.html" class="inline-block px-4 py-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">Admin panelga o‘tish</a>
+            <p class="text-slate-300 font-semibold mb-1">Hozircha mos loyihalar topilmadi</p>
+            <p class="text-xs text-slate-400">Tez orada yangi loyihalar qo‘shiladi.</p>
           </div>
         `;
         return;
@@ -292,23 +319,21 @@
       grid.innerHTML = items.map(p => `
         <article class="glass card-hover rounded-2xl overflow-hidden flex flex-col group">
           <div class="relative h-48 overflow-hidden bg-slate-900">
-            ${p.image
-              ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
-              : `<div class="w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-sky-400/40 font-black text-3xl">F5</div>`
+            ${p.image_url
+              ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`
+              : `<div class="w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-sky-400/40 font-black text-3xl notranslate">F5</div>`
             }
-            <span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-950/80 text-sky-300 border border-slate-700/80 backdrop-blur">
-              ${esc(p.category || "Veb-sayt")}
-            </span>
+            ${p.category ? `<span class="absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-950/80 text-sky-300 border border-slate-700/80 backdrop-blur">${esc(p.category)}</span>` : ""}
           </div>
           <div class="p-6 flex-1 flex flex-col">
             <h3 class="text-lg font-bold text-white mb-2">${esc(p.title)}</h3>
             <p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">${esc(p.description || "Tavsif kiritilmagan.")}</p>
             ${p.tech
-              ? `<div class="flex flex-wrap gap-1.5 mb-5">\${p.tech.split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20">${esc(t)}</span>`).join("")}</div>`
+              ? `<div class="flex flex-wrap gap-1.5 mb-5">${p.tech.split(",").map(t => t.trim()).filter(Boolean).map(t => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20 notranslate">${esc(t)}</span>`).join("")}</div>`
               : ""
             }
             ${p.url
-              ? `<a href="\${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">Saytni ko‘rish ↗</a>`
+              ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-white text-xs font-bold transition">Saytni ko‘rish ↗</a>`
               : ""
             }
           </div>
@@ -329,25 +354,34 @@
 
     document.getElementById("searchInput").addEventListener("input", renderProjects);
 
-    document.getElementById("orderForm").addEventListener("submit", e => {
+    document.getElementById("orderForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      orders.unshift({
-        id: crypto.randomUUID(),
+      const btn = document.getElementById("orderSubmitBtn");
+      const msg = document.getElementById("orderMsg");
+      btn.disabled = true;
+      msg.textContent = "Yuborilmoqda…";
+
+      const { error } = await db.from("orders").insert({
         name: document.getElementById("clientName").value.trim(),
         contact: document.getElementById("clientContact").value.trim(),
         service: document.getElementById("clientService").value,
         note: document.getElementById("clientNote").value.trim(),
-        status: "Yangi",
-        createdAt: new Date().toLocaleString("uz-UZ")
+        status: "Yangi"
       });
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+
+      btn.disabled = false;
+      if (error) {
+        msg.className = "text-xs text-center text-rose-400 min-h-[18px]";
+        msg.textContent = "Xatolik yuz berdi: " + error.message;
+        return;
+      }
       e.target.reset();
-      document.getElementById("orderMsg").textContent = "Arizangiz qabul qilindi! Tez orada bog‘lanamiz.";
+      msg.className = "text-xs text-center text-emerald-400 min-h-[18px]";
+      msg.textContent = "Arizangiz muvaffaqiyatli yuborildi! Tez orada bog‘lanamiz.";
     });
 
-    renderPricing();
-    renderProjects();
+    loadPricing();
+    fetchProjects();
   </script>
 </body>
 </html>
